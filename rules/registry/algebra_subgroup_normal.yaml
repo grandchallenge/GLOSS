@@ -1,0 +1,39 @@
+rule_id: algebra.subgroup_normal
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: Subgroup.Normal
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - H
+  preconditions: []
+renderings:
+  canonical: '{H} is a normal subgroup'
+  spoken: '{H} is invariant under conjugation'
+  mathematical: '{H} ◁ G'
+loss_policy:
+  classification: compression
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - normal_pos
+  negative:
+  - center_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Subgroup.Normal
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

@@ -1,0 +1,40 @@
+rule_id: option.map
+version: 1.0.0
+status: approved
+class: lexical
+match:
+  head: Option.map
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - f
+  - o
+  preconditions: []
+renderings:
+  canonical: the optional value {o} mapped by {f}
+  spoken: option map {f} over {o}
+  mathematical: Option.map({f}, {o})
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - wp2.l2.col.031
+  negative:
+  - wp2.l2.col.035
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Option.map
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

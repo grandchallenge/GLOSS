@@ -1,0 +1,41 @@
+rule_id: algebra.semiconj_by
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: SemiconjBy
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - a
+  - x
+  - y
+  preconditions: []
+renderings:
+  canonical: '{a} semiconjugates {x} to {y} multiplicatively'
+  spoken: '{a} times {x} equals {y} times {a}'
+  mathematical: '{a}x = ya'
+loss_policy:
+  classification: compression
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - semiconj_by_pos
+  negative:
+  - alg_comm_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head SemiconjBy
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

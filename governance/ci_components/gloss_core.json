@@ -22,6 +22,7 @@
       "scripts/bootstrap_wp0.py",
       "scripts/generate_manifest.py",
       "scripts/generate_wp2_fixtures.py",
+      "scripts/generate_wp4_rules.py",
       "scripts/requirements-dev.txt",
       "scripts/validate_package.py"
     ],

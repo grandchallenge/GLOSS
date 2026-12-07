@@ -1,0 +1,39 @@
+rule_id: pronunciation.fin_val
+version: 1.0.0
+status: approved
+class: pronunciation
+match:
+  head: Fin.val
+  node_kind: coercion
+  type_constraints: []
+  slots: &id001
+  - idx
+  preconditions: []
+renderings:
+  canonical: ({idx} coerced to Nat)
+  spoken: the underlying natural number index of {idx}
+  mathematical: '{idx}'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - seed.coe.fin_val_lt
+  negative:
+  - seed.coe.nat_to_int
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Fin.val
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

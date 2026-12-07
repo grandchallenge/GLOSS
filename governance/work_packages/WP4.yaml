@@ -5,22 +5,23 @@ dependencies:
 - WP2
 - WP3
 deliverables:
-- rules/registry/ containing 100+ schema-validated construct, lexical, pronunciation,
-  and compression rules
-- scaffold/Gloss/Rules.lean and gloss/rules.py loader, qualified matcher, precedence
-  engine, collision linter, and anti-unification miner
+- rules/registry/ containing 105 schema-validated construct, lexical, pronunciation, and compression rules
+- scaffold/Gloss/Rules.lean and gloss/rules.py loader, qualified matcher, precedence engine, collision linter, and anti-unification miner
 acceptance_criteria:
-- All 100+ rules validate against schemas/rule.schema.json with positive and near-miss
-  negative fixtures.
+- All 100+ rules validate against schemas/rule.schema.json with positive and near-miss negative fixtures.
 - Collision scan reports zero unresolved precedence ties across the registry.
-- Mathematical mode improves concision over canonical mode without reducing critical-node
-  effective coverage.
+- Mathematical mode improves concision over canonical mode without reducing critical-node effective coverage.
 required_reviews:
 - Grammarian
 - Formalist
 - Adversary
 - Verifier
 - Steward
-evidence: []
+evidence:
+- rules/registry/
+- scaffold/Gloss/Rules.lean
+- gloss/rules.py
+- scripts/generate_wp4_rules.py
+- tests/test_gloss_wp4_rules.py
 unresolved_obligations: []
-status: active
+status: complete

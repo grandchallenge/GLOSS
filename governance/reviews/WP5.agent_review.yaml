@@ -3,22 +3,29 @@ artifact_type: work_package
 work_package: WP5
 reviews:
 - role: Formalist
-  reviewer: gcl-codex:pass:wp5-formalist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp5-formalist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP5 (Formalist); pending WP completion evidence.
+  evidence:
+  - scaffold/Gloss/Trace.lean
+  - gloss/trace.py
+  - examples/outputs/proof_benchmark.trace.json
+  notes: Verified live Lean v4.32.0 InfoTree TacticInfo before/after state capture, goal/context delta extraction, multi-goal ambiguity warnings (W510), and experimental labeling on trace-mathematical.
 - role: Composer
-  reviewer: gcl-codex:pass:wp5-composer-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp5-composer-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP5 (Composer); pending WP completion evidence.
+  evidence:
+  - gloss/trace.py
+  - examples/lean/ProofTraceBenchmark.lean
+  notes: Verified operational, logical, and synopsis narration across 18 tactic families (intro, constructor, left, right, apply, refine, exists, rw, simp, subst, cases, induction, have, suffices, change, unfold, omega, decide).
 - role: Verifier
-  reviewer: gcl-codex:pass:wp5-verifier-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp5-verifier-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP5 (Verifier); pending WP completion evidence.
+  evidence:
+  - tests/test_gloss_wp5_proof_trace.py
+  - examples/outputs/proof_benchmark.trace.json
+  notes: Verified schema conformance against schemas/proof_trace.schema.json and >=90% operational / >=80% logical accuracy across 44 live tactic transitions.
 unresolved_obligations: []
-status: draft
+status: approved

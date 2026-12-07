@@ -1,0 +1,40 @@
+rule_id: option.get_d
+version: 1.0.0
+status: approved
+class: lexical
+match:
+  head: Option.getD
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - o
+  - d
+  preconditions: []
+renderings:
+  canonical: the value of {o} defaulting to {d}
+  spoken: '{o} with fallback {d}'
+  mathematical: getD({o}, {d})
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - wp2.l2.col.035
+  negative:
+  - wp2.l2.col.031
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Option.getD
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

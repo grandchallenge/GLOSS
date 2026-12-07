@@ -1,0 +1,40 @@
+rule_id: metric.lipschitz_with
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: LipschitzWith
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - K
+  - f
+  preconditions: []
+renderings:
+  canonical: '{f} is Lipschitz continuous with constant {K}'
+  spoken: '{f} is {K}-Lipschitz'
+  mathematical: '{f} is {K}-Lipschitz'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - lip_pos
+  negative:
+  - uc_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head LipschitzWith
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null

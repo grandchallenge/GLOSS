@@ -1,0 +1,39 @@
+rule_id: order.bdd_below
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: BddBelow
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - s
+  preconditions: []
+renderings:
+  canonical: '{s} is bounded below'
+  spoken: '{s} has a lower bound'
+  mathematical: '{s} is bounded below'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - bdd_below_pos
+  negative:
+  - bdd_above_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head BddBelow
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Verifier
+- Steward
+replacement_rule_id: null
