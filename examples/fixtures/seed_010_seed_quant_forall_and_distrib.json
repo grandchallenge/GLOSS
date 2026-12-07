@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.quant.forall_and_distrib",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_quant_forall_and (α : Type) (P Q : α → Prop) : (∀ x : α, P x ∧ Q x) → (∀ x : α, P x) := fun h x => (h x).1",
+    "declaration": "Gloss.SeedFixtures.seed_quant_forall_and"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "conjunction",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 10
+  }
+}

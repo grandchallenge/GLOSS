@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.binders.implicit_type",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_binders_implicit_type {α : Type} (x : α) : x = x := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_binders_implicit_type"
+  },
+  "expectations": {
+    "critical_features": [
+      "implicit_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "binders",
+    "implicit"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 2
+  }
+}

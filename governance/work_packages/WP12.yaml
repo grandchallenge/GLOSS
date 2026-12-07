@@ -1,0 +1,36 @@
+id: WP12
+title: Release candidate, Council read-only audits, and research report
+owner: Steward
+dependencies:
+- WP0
+- WP1
+- WP2
+- WP3
+- WP4
+- WP5
+- WP6
+- WP7
+- WP8
+- WP9
+- WP10
+- WP11
+deliverables:
+- Distinct non_authoring_read_only Adversary and Referee audit passes under GCL-AGENT-STAFFING-001
+- RELEASE_REPORT.md, docs/MIGRATION_GUIDE.md, docs/COMPATIBILITY_REPORT.md, docs/RESEARCH_REPORT.md
+- Independent clean-room reproduction script and verified release checklist
+acceptance_criteria:
+- All WP0-WP12 acceptance criteria map to executed command evidence and schema-validated
+  artifacts.
+- Zero open critical Council obligations remain; human-annotation and full-scale training
+  boundaries are transparently documented.
+- Clean-room verification reproduces schemas, Lean build, deterministic fixtures,
+  and benchmark gates.
+required_reviews:
+- Steward
+- Referee
+- Adversary
+- Amanuensis
+- Verifier
+evidence: []
+unresolved_obligations: []
+status: planned

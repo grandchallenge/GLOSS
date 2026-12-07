@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.term.lambda_beta",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "def seed_term_const_fn (α β : Type) : α → β → α := fun a _ => a",
+    "declaration": "Gloss.SeedFixtures.seed_term_const_fn"
+  },
+  "expectations": {
+    "critical_features": [
+      "lambda",
+      "type_binder"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "lambda",
+    "definition"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 44
+  }
+}

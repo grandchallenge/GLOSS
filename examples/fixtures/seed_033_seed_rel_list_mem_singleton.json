@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.rel.list_mem_singleton",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_rel_list_mem (α : Type) (a x : α) (h : x ∈ [a]) : x = a := List.mem_singleton.mp h",
+    "declaration": "Gloss.SeedFixtures.seed_rel_list_mem"
+  },
+  "expectations": {
+    "critical_features": [
+      "membership",
+      "equality",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_mem_to_subset",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "relations",
+    "membership"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 33
+  }
+}

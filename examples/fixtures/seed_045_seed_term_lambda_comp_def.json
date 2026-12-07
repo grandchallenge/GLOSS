@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.term.lambda_comp_def",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "def seed_term_comp (α β γ : Type) (g : β → γ) (f : α → β) : α → γ := fun x => g (f x)",
+    "declaration": "Gloss.SeedFixtures.seed_term_comp"
+  },
+  "expectations": {
+    "critical_features": [
+      "lambda",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_composition"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "lambda",
+    "application"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 45
+  }
+}

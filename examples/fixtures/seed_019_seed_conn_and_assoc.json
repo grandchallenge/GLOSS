@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.conn.and_assoc",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_conn_and_assoc (P Q R : Prop) : (P ∧ Q) ∧ R ↔ P ∧ (Q ∧ R) := ⟨fun ⟨⟨hp, hq⟩, hr⟩ => ⟨hp, ⟨hq, hr⟩⟩, fun ⟨hp, ⟨hq, hr⟩⟩ => ⟨⟨hp, hq⟩, hr⟩⟩",
+    "declaration": "Gloss.SeedFixtures.seed_conn_and_assoc"
+  },
+  "expectations": {
+    "critical_features": [
+      "conjunction",
+      "iff"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_iff_to_imp"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "conjunction",
+    "scope"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 19
+  }
+}

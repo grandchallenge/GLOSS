@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.coe.nat_cast_add",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_coe_nat_cast_add (m n : Nat) : ((m + n : Nat) : Int) = (m : Int) + (n : Int) := Int.natCast_add m n",
+    "declaration": "Gloss.SeedFixtures.seed_coe_nat_cast_add"
+  },
+  "expectations": {
+    "critical_features": [
+      "coercion",
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "coercion",
+    "arithmetic"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 41
+  }
+}

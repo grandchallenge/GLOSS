@@ -1,6 +1,6 @@
 name = "gloss"
 version = "0.1.0"
-defaultTargets = ["gloss"]
+defaultTargets = ["gloss", "Gloss", "GlossSeedFixtures"]
 
 [[require]]
 name = "mathlib"
@@ -10,6 +10,11 @@ rev = "v4.32.0"
 [[lean_lib]]
 name = "Gloss"
 
+[[lean_lib]]
+name = "GlossSeedFixtures"
+roots = ["Gloss.SeedFixtures"]
+
 [[lean_exe]]
 name = "gloss"
 root = "Main"
+supportInterpreter = true

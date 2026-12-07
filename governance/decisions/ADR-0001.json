@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0001",
+  "title": "SemanticIR instead of direct source-to-English production architecture",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "Direct source-to-English translation conflates Lean macro/notation sugar with elaborated dependent-type semantics, making loss accounting, binder-domain verification, and multi-mode rendering unauditable.",
+  "decision": "All GLOSS production renderers (canonical, spoken, mathematical, pedagogical, summary, and constrained learned) consume a versioned, content-addressed SemanticIR v1 graph produced from elaborated Lean declarations.",
+  "consequences": [
+    "Every output clause aligns to deterministic SemanticIR node IDs or carries an explicit explanatory tag.",
+    "Deterministic and learned renderers share one schema-validated intermediate contract.",
+    "Breaking SemanticIR changes require major-version migration harnesses."
+  ],
+  "supersedes": null
+}

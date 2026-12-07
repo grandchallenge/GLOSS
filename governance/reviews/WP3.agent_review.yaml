@@ -1,0 +1,38 @@
+artifact_id: GLOSS-WP3
+artifact_type: work_package
+work_package: WP3
+reviews:
+- role: Grammarian
+  reviewer: gcl-codex:pass:wp3-grammarian-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP3 (Grammarian); pending WP completion
+    evidence.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp3-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP3 (Formalist); pending WP completion evidence.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp3-accessibility_reviewer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP3 (Accessibility Reviewer); pending WP
+    completion evidence.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp3-adversary-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP3 (Adversary); pending WP completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp3-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP3 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

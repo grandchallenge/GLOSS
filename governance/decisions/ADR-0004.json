@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0004",
+  "title": "Explicit node-level loss accounting across all rendering modes",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "Conventional and summary renderings intentionally compress or elide formal structure, whereas partial or unsupported renderings omit content involuntarily. Treating both identically hides semantic risk.",
+  "decision": "Every RenderingArtifact partitions material SemanticIR nodes into covered, compressed, elided, and unrendered sets, computing exact_coverage, effective_coverage, and unaccounted_loss deterministically.",
+  "consequences": [
+    "No renderer may self-assign exact_structural when material nodes are compressed, elided, or unrendered.",
+    "Explanatory additions never count toward formal node coverage.",
+    "Any unrendered critical node forces faithfulness_status to partial (or rejection in learned mode)."
+  ],
+  "supersedes": null
+}

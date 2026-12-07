@@ -1,0 +1,30 @@
+artifact_id: GLOSS-WP7
+artifact_type: work_package
+work_package: WP7
+reviews:
+- role: Composer
+  reviewer: gcl-codex:pass:wp7-composer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP7 (Composer); pending WP completion evidence.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp7-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP7 (Formalist); pending WP completion evidence.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp7-adversary-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP7 (Adversary); pending WP completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp7-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP7 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

@@ -1,0 +1,24 @@
+id: WP1
+title: Extraction feasibility spike and Lean-native extractor
+owner: Formalist
+dependencies:
+- WP0
+deliverables:
+- scaffold/Gloss/Compat.lean and scaffold/Gloss/Extract.lean supporting Environment
+  and InfoTree paths
+- docs/WP1_EXTRACTION_CAPABILITY_MATRIX.md with API-volatility assessment
+- 100+ extracted Lean/Mathlib declarations with deterministic output and E100-E190
+  diagnostics
+acceptance_criteria:
+- All core Lean.Expr constructors are traversed or captured via typed opaque_lean_expr
+  fallback.
+- Unresolved metavariables are rejected/reported with E110.
+- Dual-process extraction of 100+ declarations yields byte-identical canonical JSON.
+required_reviews:
+- Formalist
+- Cartographer
+- Mechanist
+- Verifier
+evidence: []
+unresolved_obligations: []
+status: planned

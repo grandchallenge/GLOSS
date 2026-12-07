@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.term.let_dependent",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "def seed_term_let_quad (n : Nat) : Nat := let d := n + n; d + d",
+    "declaration": "Gloss.SeedFixtures.seed_term_let_quad"
+  },
+  "expectations": {
+    "critical_features": [
+      "let",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "let",
+    "definition"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 47
+  }
+}

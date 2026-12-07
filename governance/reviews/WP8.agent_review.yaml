@@ -1,0 +1,31 @@
+artifact_id: GLOSS-WP8
+artifact_type: work_package
+work_package: WP8
+reviews:
+- role: Formalist
+  reviewer: gcl-codex:pass:wp8-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP8 (Formalist); pending WP completion evidence.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp8-adversary-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP8 (Adversary); pending WP completion evidence.
+- role: Experimentalist
+  reviewer: gcl-codex:pass:wp8-experimentalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP8 (Experimentalist); pending WP completion
+    evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp8-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP8 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

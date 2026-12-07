@@ -1,0 +1,25 @@
+artifact_id: GLOSS-WP9
+artifact_type: work_package
+work_package: WP9
+reviews:
+- role: Experimentalist
+  reviewer: gcl-codex:pass:wp9-experimentalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP9 (Experimentalist); pending WP completion
+    evidence.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp9-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP9 (Formalist); pending WP completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp9-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP9 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

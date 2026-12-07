@@ -1,0 +1,24 @@
+artifact_id: GLOSS-WP5
+artifact_type: work_package
+work_package: WP5
+reviews:
+- role: Formalist
+  reviewer: gcl-codex:pass:wp5-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP5 (Formalist); pending WP completion evidence.
+- role: Composer
+  reviewer: gcl-codex:pass:wp5-composer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP5 (Composer); pending WP completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp5-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP5 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.tc.add_zero_class",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_tc_add_zero (α : Type) [AddZeroClass α] (x : α) : x + 0 = x := add_zero x",
+    "declaration": "Gloss.SeedFixtures.seed_tc_add_zero"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "typeclass",
+    "algebra"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 35
+  }
+}

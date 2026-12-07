@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.imp.modus_ponens",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_imp_modus_ponens (P Q : Prop) (hp : P) (hpq : P → Q) : Q := hpq hp",
+    "declaration": "Gloss.SeedFixtures.seed_imp_modus_ponens"
+  },
+  "expectations": {
+    "critical_features": [
+      "implication",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "implication"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 14
+  }
+}

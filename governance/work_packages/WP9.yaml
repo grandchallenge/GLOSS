@@ -1,0 +1,27 @@
+id: WP9
+title: L0-L7 benchmark and release-gate harness
+owner: Experimentalist
+dependencies:
+- WP3
+- WP4
+- WP5
+- WP6
+- WP8
+deliverables:
+- gloss/eval.py L0-L7 benchmark runner, bootstrap confidence-interval estimator, leakage
+  auditor, and release-gate checker
+- Experiment manifests conforming to schemas/experiment_manifest.schema.json and generated
+  benchmark reports
+acceptance_criteria:
+- Reports are generated deterministically from schema-validated ExperimentManifest
+  records.
+- Critical-node recall, exact/effective coverage, unaccounted loss, equivalence levels,
+  and mutation rejection are reported separately.
+- Executable release gates fail closed on any unaccounted critical omission.
+required_reviews:
+- Experimentalist
+- Formalist
+- Verifier
+evidence: []
+unresolved_obligations: []
+status: planned

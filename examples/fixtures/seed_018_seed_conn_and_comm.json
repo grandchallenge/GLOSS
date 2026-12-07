@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.conn.and_comm",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_conn_and_comm (P Q : Prop) : P ∧ Q → Q ∧ P := fun ⟨hp, hq⟩ => ⟨hq, hp⟩",
+    "declaration": "Gloss.SeedFixtures.seed_conn_and_comm"
+  },
+  "expectations": {
+    "critical_features": [
+      "conjunction",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "conjunction"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 18
+  }
+}

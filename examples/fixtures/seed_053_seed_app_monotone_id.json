@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.app.monotone_id",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_app_monotone_id (α : Type) [Preorder α] : Monotone (fun x : α => x) := fun _ _ h => h",
+    "declaration": "Gloss.SeedFixtures.seed_app_monotone_id"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "application",
+      "lambda"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L2",
+    "seed",
+    "application",
+    "construct",
+    "order"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 53
+  }
+}

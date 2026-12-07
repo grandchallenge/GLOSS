@@ -1,0 +1,26 @@
+artifact_id: GLOSS-WP6
+artifact_type: work_package
+work_package: WP6
+reviews:
+- role: Archivist
+  reviewer: gcl-codex:pass:wp6-archivist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP6 (Archivist); pending WP completion evidence.
+- role: Experimentalist
+  reviewer: gcl-codex:pass:wp6-experimentalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP6 (Experimentalist); pending WP completion
+    evidence.
+- role: Security Reviewer
+  reviewer: gcl-codex:pass:wp6-security_reviewer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP6 (Security Reviewer); pending WP completion
+    evidence.
+unresolved_obligations: []
+status: draft

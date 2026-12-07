@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.binders.inhabited_instance",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_binders_inhabited_instance (α : Type) [Inhabited α] : default = (default : α) := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_binders_inhabited_instance"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "binders",
+    "typeclass"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 4
+  }
+}

@@ -1,0 +1,25 @@
+id: WP3
+title: Canonical controlled-English and spoken renderer
+owner: Grammarian
+dependencies:
+- WP2
+deliverables:
+- scaffold/Gloss/Render/Canonical.lean and scaffold/Gloss/Render/Spoken.lean
+- gloss/render.py and gloss/loss.py with Lean-Python deterministic parity
+- 500+ reviewed golden RenderingArtifacts with clause alignments, speech records,
+  and LossReports
+acceptance_criteria:
+- Weighted material coverage >= 99.5% on L0-L1 fixtures with zero unreported critical
+  omissions.
+- Every RenderingArtifact validates against schemas/rendering.schema.json.
+- Spoken mode disambiguates nested scope, inverse vs exponent, application vs multiplication,
+  and short-name collisions offline.
+required_reviews:
+- Grammarian
+- Formalist
+- Accessibility Reviewer
+- Adversary
+- Verifier
+evidence: []
+unresolved_obligations: []
+status: planned

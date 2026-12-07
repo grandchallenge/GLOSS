@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.term.match_option",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "def seed_term_option_default (α : Type) (d : α) (o : Option α) : α := match o with | none => d | some x => x",
+    "declaration": "Gloss.SeedFixtures.seed_term_option_default"
+  },
+  "expectations": {
+    "critical_features": [
+      "match",
+      "type_binder"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L2",
+    "seed",
+    "match",
+    "definition"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 49
+  }
+}

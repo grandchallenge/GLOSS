@@ -1,0 +1,38 @@
+{
+  "fixture_id": "seed.quant.exists_forall_to_forall_exists",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_quant_ef_to_fe (α β : Type) (R : α → β → Prop) : (∃ y : β, ∀ x : α, R x y) → (∀ x : α, ∃ y : β, R x y) := fun ⟨y, hy⟩ x => ⟨y, hy x⟩",
+    "declaration": "Gloss.SeedFixtures.seed_quant_ef_to_fe"
+  },
+  "expectations": {
+    "critical_features": [
+      "existential_quantifier",
+      "universal_quantifier",
+      "implication",
+      "quantifier_alternation"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication",
+      "confuse_uniform_pointwise"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "quantifier",
+    "alternation"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 9
+  }
+}

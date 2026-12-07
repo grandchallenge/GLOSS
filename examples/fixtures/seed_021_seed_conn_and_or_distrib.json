@@ -1,0 +1,38 @@
+{
+  "fixture_id": "seed.conn.and_or_distrib",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_conn_and_or_distrib (P Q R : Prop) : P ∧ (Q ∨ R) → (P ∧ Q) ∨ (P ∧ R) := fun ⟨hp, hqr⟩ => hqr.elim (fun hq => Or.inl ⟨hp, hq⟩) (fun hr => Or.inr ⟨hp, hr⟩)",
+    "declaration": "Gloss.SeedFixtures.seed_conn_and_or_distrib"
+  },
+  "expectations": {
+    "critical_features": [
+      "conjunction",
+      "disjunction",
+      "implication",
+      "connective_grouping"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_and_or",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "conjunction",
+    "disjunction",
+    "scope"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 21
+  }
+}

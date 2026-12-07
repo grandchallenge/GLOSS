@@ -1,0 +1,29 @@
+id: WP0
+title: Doctrine and repository foundation
+owner: Cartographer
+dependencies: []
+deliverables:
+- scaffold/lean-toolchain and scaffold/lakefile.toml pinned to v4.32.0
+- docs/TRACEABILITY_MATRIX.md, docs/RISK_REGISTER.md, docs/TERMINOLOGY.md
+- governance/decisions/ADR-0001.json..ADR-0008.json and docs/adr/ADR-0001..0008.md
+- governance/work_packages/WP0.yaml..WP12.yaml and governance/reviews/WP0..WP12.agent_review.yaml
+- 56 schema-validated seed fixtures in examples/fixtures/ and scaffold/Gloss/SeedFixtures.lean
+- INITIATION_REPORT.md and deterministic MANIFEST.sha256 generator
+acceptance_criteria:
+- Clean package validation passes across all JSON Schemas, ADRs, work packages, reviews, and 56 seed fixtures.
+- Continuity adoption (GCL-AGENT-CONTINUITY-001) and component routing (GCL-CIR-001) pass zero-drift checks.
+- Pinned Lean v4.32.0 scaffold compiles cleanly with explicit module boundaries and kernel-checked seed fixtures.
+required_reviews:
+- Steward
+- Cartographer
+- Mechanist
+- Verifier
+- Amanuensis
+evidence:
+- INITIATION_REPORT.md
+- scripts/validate_package.py
+- scaffold/lake-manifest.json
+- scaffold/Gloss/SeedFixtures.lean
+- tests/test_gloss_wp0_foundations.py
+unresolved_obligations: []
+status: complete

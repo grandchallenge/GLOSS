@@ -1,0 +1,25 @@
+artifact_id: GLOSS-WP2
+artifact_type: work_package
+work_package: WP2
+reviews:
+- role: Cartographer
+  reviewer: gcl-codex:pass:wp2-cartographer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP2 (Cartographer); pending WP completion
+    evidence.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp2-formalist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP2 (Formalist); pending WP completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp2-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP2 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

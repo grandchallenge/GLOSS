@@ -1,0 +1,36 @@
+{
+  "fixture_id": "seed.tc.group_eq_inv_of_mul_eq_one",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_tc_group_eq_inv {α : Type} [Group α] (x y : α) (h : x * y = 1) : x = y⁻¹ := eq_inv_of_mul_eq_one_left h",
+    "declaration": "Gloss.SeedFixtures.seed_tc_group_eq_inv"
+  },
+  "expectations": {
+    "critical_features": [
+      "implicit_binder",
+      "instance_binder",
+      "hypothesis",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "typeclass",
+    "algebra",
+    "group"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 37
+  }
+}

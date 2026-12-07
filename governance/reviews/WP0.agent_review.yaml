@@ -1,0 +1,47 @@
+artifact_id: GLOSS-WP0
+artifact_type: work_package
+work_package: WP0
+reviews:
+- role: Steward
+  reviewer: gcl-codex:pass:wp0-steward-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - INITIATION_REPORT.md
+  - docs/RISK_REGISTER.md
+  notes: Verified formal authority boundary, non-certification posture, and sequential WP0-WP3 gate enforcement.
+- role: Cartographer
+  reviewer: gcl-codex:pass:wp0-cartographer-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - docs/TRACEABILITY_MATRIX.md
+  - scaffold/Gloss.lean
+  notes: Verified module boundaries (Compat, Json, IR, Extract, Normalize, Rules, Render, Trace, Commands) and acyclic WP0-WP12 dependency DAG.
+- role: Mechanist
+  reviewer: gcl-codex:pass:wp0-mechanist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scaffold/lakefile.toml
+  - scaffold/lake-manifest.json
+  - governance/ci_components/gloss_core.json
+  notes: Verified clean Lean v4.32.0 + mathlib v4.32.0 build (384 targets) and GCL-CIR-001 component routing.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp0-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scripts/validate_package.py
+  - tests/test_gloss_wp0_foundations.py
+  notes: Verified 11 JSON Schemas, 56 kernel-checked seed fixtures, 8 ADRs, and continuity adoption blob integrity.
+- role: Amanuensis
+  reviewer: gcl-codex:pass:wp0-amanuensis-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - docs/TERMINOLOGY.md
+  - docs/adr/
+  notes: Verified terminology registry and schema alignment across templates, ADRs, and work-package records.
+unresolved_obligations: []
+status: approved

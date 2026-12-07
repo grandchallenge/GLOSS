@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.opaque.unknown_opaque_const",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "opaque seedOpaqueMysteryOp : Nat → Nat\ntheorem seed_opaque_mystery_refl (n : Nat) : seedOpaqueMysteryOp n = seedOpaqueMysteryOp n := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_opaque_mystery_refl"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "opaque_or_unregistered_constant"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "partial",
+      "loss_accounted",
+      "exact_structural"
+    ],
+    "forbidden_mutations": [
+      "invent_terminology"
+    ]
+  },
+  "tags": [
+    "L3",
+    "seed",
+    "opaque",
+    "fallback"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 54
+  }
+}

@@ -1,0 +1,38 @@
+artifact_id: GLOSS-WP12
+artifact_type: work_package
+work_package: WP12
+reviews:
+- role: Steward
+  reviewer: gcl-codex:pass:wp12-steward-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP12 (Steward); pending WP completion evidence.
+- role: Referee
+  reviewer: gcl-codex:pass:wp12-referee-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP12 (Referee); pending WP completion evidence.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp12-adversary-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP12 (Adversary); pending WP completion
+    evidence.
+- role: Amanuensis
+  reviewer: gcl-codex:pass:wp12-amanuensis-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP12 (Amanuensis); pending WP completion
+    evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp12-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP12 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

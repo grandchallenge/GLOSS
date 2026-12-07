@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0002",
+  "title": "Lean-native extraction and verification via Environment and InfoTree",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "External regex or grammar parsers for Lean 4 cannot resolve user macros, typeclass synthesis, coercions, or local binder contexts accurately.",
+  "decision": "The Lean 4 package owns declaration lookup, Expr traversal, local-context type inference, InfoTree/SourceInfo alignment, proof-state capture, and definitional/kernel equivalence checks. Python tooling consumes validated JSON artifacts.",
+  "consequences": [
+    "Imported-environment and elaboration-time InfoTree capability differences are explicitly serialized.",
+    "Unresolved metavariables fail closed with E110 diagnostics.",
+    "External Python components mirror deterministic rendering with strict parity tests rather than re-elaborating raw Lean."
+  ],
+  "supersedes": null
+}

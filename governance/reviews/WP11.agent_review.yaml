@@ -1,0 +1,33 @@
+artifact_id: GLOSS-WP11
+artifact_type: work_package
+work_package: WP11
+reviews:
+- role: Security Reviewer
+  reviewer: gcl-codex:pass:wp11-security_reviewer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP11 (Security Reviewer); pending WP completion
+    evidence.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp11-accessibility_reviewer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP11 (Accessibility Reviewer); pending WP
+    completion evidence.
+- role: Mechanist
+  reviewer: gcl-codex:pass:wp11-mechanist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP11 (Mechanist); pending WP completion
+    evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp11-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP11 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

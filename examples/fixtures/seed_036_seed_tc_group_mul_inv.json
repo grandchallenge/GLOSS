@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.tc.group_mul_inv",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_tc_group_inv (α : Type) [Group α] (x : α) : x * x⁻¹ = 1 := mul_inv_cancel x",
+    "declaration": "Gloss.SeedFixtures.seed_tc_group_inv"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "typeclass",
+    "algebra",
+    "group"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 36
+  }
+}

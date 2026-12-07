@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.app.function_injective",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_app_id_injective (α : Type) : Function.Injective (fun x : α => x) := fun _ _ h => h",
+    "declaration": "Gloss.SeedFixtures.seed_app_id_injective"
+  },
+  "expectations": {
+    "critical_features": [
+      "application",
+      "lambda"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_injective_to_surjective"
+    ]
+  },
+  "tags": [
+    "L2",
+    "seed",
+    "application",
+    "construct"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 50
+  }
+}

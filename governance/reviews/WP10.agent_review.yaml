@@ -1,0 +1,26 @@
+artifact_id: GLOSS-WP10
+artifact_type: work_package
+work_package: WP10
+reviews:
+- role: Mechanist
+  reviewer: gcl-codex:pass:wp10-mechanist-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP10 (Mechanist); pending WP completion
+    evidence.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp10-accessibility_reviewer-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP10 (Accessibility Reviewer); pending WP
+    completion evidence.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp10-verifier-init
+  decision: abstained
+  date: '2026-12-07'
+  evidence: []
+  notes: Scheduled Council audit slot for WP10 (Verifier); pending WP completion evidence.
+unresolved_obligations: []
+status: draft

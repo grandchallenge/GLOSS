@@ -1,0 +1,37 @@
+{
+  "fixture_id": "seed.neg.de_morgan_or",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_neg_de_morgan_or (P Q : Prop) : ¬ (P ∨ Q) ↔ (¬ P ∧ ¬ Q) := ⟨fun h => ⟨fun hp => h (Or.inl hp), fun hq => h (Or.inr hq)⟩, fun ⟨hnp, hnq⟩ h => h.elim hnp hnq⟩",
+    "declaration": "Gloss.SeedFixtures.seed_neg_de_morgan_or"
+  },
+  "expectations": {
+    "critical_features": [
+      "negation",
+      "disjunction",
+      "conjunction",
+      "iff"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_negation",
+      "swap_and_or"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "negation",
+    "disjunction"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 26
+  }
+}

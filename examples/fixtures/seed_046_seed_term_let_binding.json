@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.term.let_binding",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_term_let_double (n : Nat) : (let y := n + n; y) = n + n := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_term_let_double"
+  },
+  "expectations": {
+    "critical_features": [
+      "let",
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "let",
+    "equality"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 46
+  }
+}

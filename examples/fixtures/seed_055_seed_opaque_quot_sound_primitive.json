@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.opaque.quot_sound_primitive",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_opaque_quot_mk_eq (α : Type) (r : α → α → Prop) (a : α) : Quot.mk r a = Quot.mk r a := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_opaque_quot_mk_eq"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "partial",
+      "loss_accounted",
+      "exact_structural"
+    ],
+    "forbidden_mutations": [
+      "invent_terminology"
+    ]
+  },
+  "tags": [
+    "L3",
+    "seed",
+    "opaque",
+    "quotient",
+    "fallback"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 55
+  }
+}

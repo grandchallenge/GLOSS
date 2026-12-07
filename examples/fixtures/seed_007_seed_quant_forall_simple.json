@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.quant.forall_simple",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_quant_forall_simple (α : Type) (P : α → Prop) (h : ∀ x : α, P x) (a : α) : P a := h a",
+    "declaration": "Gloss.SeedFixtures.seed_quant_forall_simple"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "hypothesis",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 7
+  }
+}

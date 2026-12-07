@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.rel.set_subset_def",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_rel_pred_subset (α : Type) (s t : α → Prop) (h : ∀ x : α, s x → t x) (a : α) (ha : s a) : t a := h a ha",
+    "declaration": "Gloss.SeedFixtures.seed_rel_pred_subset"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "relations",
+    "subset"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 34
+  }
+}
