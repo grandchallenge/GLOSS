@@ -145,3 +145,69 @@ def extract_batch_lean(
         assert_valid(item, "semantic_ir", f"batch line {idx}")
         records.append(item)
     return records
+
+
+_BATCH_CACHE: dict[tuple[str, str, str, str], list[dict[str, Any]]] = {}
+
+
+def extract_batch_cached(
+    module: str,
+    manifest_path: Path,
+    *,
+    profile: str = "surface_preserving",
+    commit: str = "cached",
+) -> list[dict[str, Any]]:
+    """In-process memoized batch extraction across test modules within one Python invocation."""
+    import copy
+    import hashlib
+    import tempfile
+
+    m_bytes = manifest_path.read_bytes()
+    m_hash = hashlib.sha256(m_bytes).hexdigest()
+    key = (module, m_hash, profile, commit)
+    if key not in _BATCH_CACHE:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_path = Path(tmp) / "cached_batch.jsonl"
+            _BATCH_CACHE[key] = extract_batch_lean(
+                module,
+                manifest_path,
+                out_path,
+                profile=profile,
+                commit=commit,
+                timeout_sec=240.0,
+            )
+    return copy.deepcopy(_BATCH_CACHE[key])
+
+
+def render_ir_lean(
+    ir_path: Path,
+    *,
+    mode: str = "canonical",
+    fmt: str = "json",
+    verbosity: str = "standard",
+    disallow_partial: bool = False,
+    timeout_sec: float = 60.0,
+) -> dict[str, Any] | str:
+    args = [
+        "render",
+        "--input",
+        str(ir_path.resolve()),
+        "--mode",
+        mode,
+        "--format",
+        fmt,
+        "--verbosity",
+        verbosity,
+        "--no-network",
+    ]
+    if disallow_partial:
+        args.extend(["--disallow-partial", "true"])
+    proc = run_gloss_lean(args, timeout_sec=timeout_sec)
+    if proc.returncode != 0:
+        raise LeanExtractionError(proc.returncode, proc.stderr or proc.stdout)
+    if fmt == "text":
+        return proc.stdout.strip()
+    payload = json.loads(proc.stdout)
+    assert_valid(payload, "rendering", f"render_ir_lean({ir_path.name})")
+    return payload
+

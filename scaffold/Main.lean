@@ -10,6 +10,7 @@ private def usage : String :=
   "  lake exe gloss extract --module <Mod1,Mod2> --declaration <Name> [--profile <Profile>] [--commit <SHA>] [--output <Path>]\n" ++
   "  lake exe gloss extract-source --file <LeanFile> --declaration <Name> [--profile <Profile>] [--commit <SHA>] [--output <Path>]\n" ++
   "  lake exe gloss batch --module <Mod1,Mod2> --manifest <DeclListFile> --output <JsonlPath> [--profile <Profile>] [--commit <SHA>]\n" ++
+  "  lake exe gloss render --input <IRJsonPath> [--mode <canonical|spoken>] [--format <json|text>] [--verbosity <standard|compact|expanded|debug>] [--output <Path>]\n" ++
   "  lake exe gloss trace-source --file <LeanFile> --declaration <Name> [--output <Path>]"
 
 private partial def parseFlags (args : List String) (acc : Std.HashMap String String := ∅) :
@@ -154,6 +155,55 @@ unsafe def main (args : List String) : IO UInt32 := do
         catch e =>
           IO.eprintln s!"E120_BATCH_FAILURE: {e}"
           return 3
+
+      else if cmd == "render" then
+        let some inputPath := flags.get? "input" | do
+          IO.eprintln "E200_MISSING_FLAG: --input is required for render"
+          return 2
+        let mode := flags.getD "mode" "canonical"
+        let fmt := flags.getD "format" "json"
+        let verbosity := flags.getD "verbosity" "standard"
+        let disallowPartial := (flags.getD "disallow-partial" "false") == "true"
+        if mode != "canonical" && mode != "spoken" then
+          IO.eprintln s!"E202_UNSUPPORTED_LEAN_RENDER_MODE: '{mode}' (supported in Lean CLI: canonical, spoken)"
+          return 2
+        if fmt != "json" && fmt != "text" then
+          IO.eprintln s!"E203_INVALID_FORMAT: '{fmt}' (expected json or text)"
+          return 2
+        let rawText ←
+          try IO.FS.readFile inputPath
+          catch e =>
+            IO.eprintln s!"E204_INPUT_READ_ERROR: {e}"
+            return 2
+        match Json.parse rawText with
+        | .error parseErr =>
+          IO.eprintln s!"E400_INVALID_JSON: {parseErr}"
+          return 4
+        | .ok jObj =>
+          match Gloss.IR.fromJson jObj with
+          | .error irErr =>
+            if irErr.startsWith "E160" then
+              IO.eprintln irErr
+              return 7
+            else
+              IO.eprintln s!"E401_SCHEMA_ERROR: {irErr}"
+              return 4
+          | .ok ir =>
+            let rendering :=
+              if mode == "spoken" then
+                (Gloss.Render.spoken ir verbosity).1
+              else
+                Gloss.Render.canonical ir
+            if disallowPartial && rendering.faithfulnessStatus == "partial" then
+              IO.eprintln "E500_DISALLOWED_PARTIAL_RENDERING: Artifact contains unrendered/opaque nodes."
+              return 5
+            let outPayload :=
+              if fmt == "text" then rendering.text
+              else Gloss.Render.toCanonicalJsonString rendering
+            match flags.get? "output" with
+            | some outPath => IO.FS.writeFile outPath (outPayload ++ "\n")
+            | none => IO.println outPayload
+            return 0
 
       else if cmd == "trace-source" then
         let some filePath := flags.get? "file" | do

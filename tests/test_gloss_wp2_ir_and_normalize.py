@@ -14,7 +14,7 @@ from gloss.ir import (
     can_reorder_binders,
     migrate_semantic_ir,
 )
-from gloss.lean_bridge import extract_batch_lean, extract_declaration_lean, extract_source_lean
+from gloss.lean_bridge import extract_batch_cached, extract_declaration_lean, extract_source_lean
 from gloss.normalize import normalize_ir
 from gloss.schemas import validate_instance
 
@@ -27,19 +27,16 @@ class GlossWP2SemanticIRTest(unittest.TestCase):
         self.assertGreaterEqual(len(fixture_files), 506)
 
         manifest = ROOT / "examples/manifests/wp2_505_fixture_declarations.txt"
-        with tempfile.TemporaryDirectory() as tmp:
-            out_jsonl = Path(tmp) / "wp2_505.jsonl"
-            records = extract_batch_lean(
-                "Gloss.SeedFixtures,Gloss.WP2Fixtures",
-                manifest,
-                out_jsonl,
-                profile="surface_preserving",
-                commit="wp2-test",
-                timeout_sec=240.0,
-            )
-            self.assertEqual(len(records), 505)
+        records = extract_batch_cached(
+            "Gloss.SeedFixtures,Gloss.WP2Fixtures",
+            manifest,
+            profile="surface_preserving",
+            commit="cached",
+        )
+        self.assertEqual(len(records), 505)
 
-            # Check graph invariants & 4-profile idempotence across ALL 505 extracted IRs (2,020 profile runs!)
+        # Check graph invariants & 4-profile idempotence across ALL 505 extracted IRs (2,020 profile runs!)
+        if True:
             profiles = ("surface_preserving", "logical_core", "mathematical_standard", "backtranslation_strict")
             saw_ne_rewrite = False
             saw_ge_rewrite = False

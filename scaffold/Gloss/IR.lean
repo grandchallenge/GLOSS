@@ -221,5 +221,103 @@ def toJson (ir : SemanticIR) : Json :=
 def toCanonicalJsonString (ir : SemanticIR) : String :=
   Gloss.Json.renderCanonical (toJson ir)
 
+private def jReqStr (j : Json) (k : String) : Except String String := do
+  let v ← j.getObjVal? k
+  v.getStr?
+
+private def jOptStr (j : Json) (k : String) : Option String :=
+  match j.getObjVal? k with
+  | .ok (.str s) => some s
+  | _ => none
+
+private def jStrArr (j : Json) (k : String) : Array String :=
+  match j.getObjVal? k with
+  | .ok (.arr xs) => xs.filterMap (fun x => match x with | .str s => some s | _ => none)
+  | _ => #[]
+
+/-- Parse a schema-valid SemanticIR JSON object back into Lean `SemanticIR` for offline CLI rendering. -/
+def fromJson (j : Json) : Except String SemanticIR := do
+  let sv ← jReqStr j "schema_version"
+  if !(sv.startsWith "1.") then
+    throw s!"E160_INCOMPATIBLE_SCHEMA_MAJOR: Unsupported SemanticIR schema_version '{sv}'"
+  let prof ← jReqStr j "normalization_profile"
+  let tcJ ← j.getObjVal? "toolchain"
+  let srcJ ← j.getObjVal? "source"
+  let declJ ← j.getObjVal? "declaration"
+  let rootN ← jReqStr j "root_node"
+  let nodesJ ← (j.getObjVal? "nodes") >>= Json.getArr?
+  let bindersJ ← (j.getObjVal? "binders") >>= Json.getArr?
+
+  let mut parsedNodes : Array IRNode := #[]
+  for nj in nodesJ do
+    let nid ← jReqStr nj "id"
+    let nkind ← jReqStr nj "kind"
+    let nimp ← jReqStr nj "importance"
+    let payloadPairs : Array (String × Json) :=
+      match nj.getObjVal? "payload" with
+      | .ok (.obj kvs) => kvs.toArray.map (fun ⟨k, v⟩ => (k, v))
+      | _ => #[]
+    parsedNodes := parsedNodes.push {
+      id := nid
+      kind := nkind
+      children := jStrArr nj "children"
+      typeNode := jOptStr nj "type_node"
+      headSymbol := jOptStr nj "head_symbol"
+      binderIds := jStrArr nj "binder_ids"
+      spanIds := jStrArr nj "span_ids"
+      importance := nimp
+      payload := payloadPairs
+    }
+
+  let mut parsedBinders : Array BinderRecord := #[]
+  for bj in bindersJ do
+    let bid ← jReqStr bj "id"
+    let disp ← jReqStr bj "display_name"
+    let bkind ← jReqStr bj "binder_kind"
+    let tnode ← jReqStr bj "type_node"
+    let role ← jReqStr bj "semantic_role"
+    parsedBinders := parsedBinders.push {
+      id := bid
+      displayName := disp
+      originalName := jOptStr bj "original_name"
+      binderKind := bkind
+      typeNode := tnode
+      dependencyIds := jStrArr bj "dependency_ids"
+      scopeNode := jOptStr bj "scope_node"
+      semanticRole := role
+      spanIds := jStrArr bj "span_ids"
+      implicitnessReason := jOptStr bj "implicitness_reason"
+    }
+
+  pure {
+    schemaVersion := sv
+    normalizationProfile := prof
+    toolchain := {
+      leanVersion := (jOptStr tcJ "lean_version").getD Gloss.supportedLeanVersion
+      mathlibVersion := jOptStr tcJ "mathlib_version"
+      projectCommit := (jOptStr tcJ "project_commit").getD "local"
+      extractorCommit := (jOptStr tcJ "extractor_commit").getD "local"
+    }
+    source := {
+      repository := jOptStr srcJ "repository"
+      commit := jOptStr srcJ "commit"
+      file := jOptStr srcJ "file"
+      module := ← jReqStr srcJ "module"
+      declarationName := ← jReqStr srcJ "declaration_name"
+      sourceHash := ← jReqStr srcJ "source_hash"
+    }
+    declaration := {
+      kind := ← jReqStr declJ "kind"
+      name := ← jReqStr declJ "name"
+      typeNode := ← jReqStr declJ "type_node"
+      valueNode := jOptStr declJ "value_node"
+      attributes := jStrArr declJ "attributes"
+      docstring := jOptStr declJ "docstring"
+    }
+    rootNode := rootN
+    nodes := parsedNodes
+    binders := parsedBinders
+  }
+
 end IR
 end Gloss
