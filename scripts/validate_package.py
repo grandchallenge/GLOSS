@@ -95,6 +95,10 @@ for irpath in sorted((ROOT / "examples/outputs").rglob("*.ir.json")):
     validate_data(load_json(irpath), ROOT / "schemas/semantic_ir.schema.json", irpath)
 for trpath in sorted((ROOT / "examples/outputs").rglob("*.trace.json")):
     validate_data(load_json(trpath), ROOT / "schemas/proof_trace.schema.json", trpath)
+for mpath in sorted((ROOT / "examples/outputs").rglob("*.manifest.json")):
+    validate_data(load_json(mpath), ROOT / "schemas/experiment_manifest.schema.json", mpath)
+for cpath in sorted((ROOT / "examples/outputs").rglob("*.corpus.json")):
+    validate_data(load_json(cpath), ROOT / "schemas/corpus_record.schema.json", cpath)
 
 # 4. Validate rules (examples/rules + rules/)
 rule_files = sorted((ROOT / "examples/rules").rglob("*.yaml"))

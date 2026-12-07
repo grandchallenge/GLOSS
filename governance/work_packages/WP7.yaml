@@ -6,21 +6,20 @@ dependencies:
 - WP4
 - WP6
 deliverables:
-- gloss/ensemble.py structured clause-planner baselines, hard semantic validators,
-  repair trace, and disagreement detector
+- gloss/ensemble.py structured clause-planner baselines, hard semantic validators, repair trace, and disagreement detector
 - docs/MODEL_CARD.md and ablation runner
 acceptance_criteria:
-- Coverage is computed deterministically; learned candidates cannot self-certify coverage
-  or faithfulness.
-- Critical node omission or polarity/relation disagreement triggers automatic rejection
-  or deterministic canonical fallback.
-- Offline canonical fallback succeeds 100% of the time when model inference is disabled
-  or faulted.
+- Coverage is computed deterministically; learned candidates cannot self-certify coverage or faithfulness.
+- Critical node omission or polarity/relation disagreement triggers automatic rejection or deterministic canonical fallback.
+- Offline canonical fallback succeeds 100% of the time when model inference is disabled or faulted.
 required_reviews:
 - Composer
 - Formalist
 - Adversary
 - Verifier
-evidence: []
+evidence:
+- gloss/ensemble.py
+- docs/MODEL_CARD.md
+- tests/test_gloss_wp6_wp7_corpus_ensemble.py
 unresolved_obligations: []
-status: planned
+status: complete

@@ -188,7 +188,15 @@ def _alpha_canonical_signature(ir: dict[str, Any], root_id: str | None = None) -
 
 def are_irs_alpha_isomorphic(ir_a: dict[str, Any], ir_b: dict[str, Any]) -> bool:
     """Return True iff `ir_a` and `ir_b` have isomorphic semantic structure up to bound-variable renaming."""
-    return _alpha_canonical_signature(ir_a) == _alpha_canonical_signature(ir_b)
+    if _alpha_canonical_signature(ir_a) != _alpha_canonical_signature(ir_b):
+        return False
+    val_a = (ir_a.get("declaration") or {}).get("value_node")
+    val_b = (ir_b.get("declaration") or {}).get("value_node")
+    if (val_a is None) != (val_b is None):
+        return False
+    if val_a is not None and val_b is not None:
+        return _alpha_canonical_signature(ir_a, val_a) == _alpha_canonical_signature(ir_b, val_b)
+    return True
 
 
 def can_reorder_binders(ir: dict[str, Any], proposed_binder_ids: list[str]) -> tuple[bool, str]:

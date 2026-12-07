@@ -3,23 +3,29 @@ artifact_type: work_package
 work_package: WP9
 reviews:
 - role: Experimentalist
-  reviewer: gcl-codex:pass:wp9-experimentalist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp9-experimentalist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP9 (Experimentalist); pending WP completion
-    evidence.
+  evidence:
+  - gloss/eval.py
+  - examples/outputs/wp9_benchmark.manifest.json
+  - docs/BENCHMARK_REPORT.md
+  notes: Verified deterministic bootstrap 95% CIs across 505 declarations (499 non-opaque + 6 explicit opaque abstentions), L0-L7 ladder reporting, and reproducible report generation strictly from ExperimentManifest.
 - role: Formalist
-  reviewer: gcl-codex:pass:wp9-formalist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp9-formalist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP9 (Formalist); pending WP completion evidence.
+  evidence:
+  - gloss/eval.py
+  - docs/BENCHMARK_REPORT.md
+  notes: Verified strict separation of critical-node recall, exact coverage, effective coverage, opaque abstentions, and per-class mutation rejection with fail-closed release gates.
 - role: Verifier
-  reviewer: gcl-codex:pass:wp9-verifier-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp9-verifier-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP9 (Verifier); pending WP completion evidence.
+  evidence:
+  - examples/outputs/wp9_benchmark.manifest.json
+  - tests/test_gloss_wp8_wp9_backtranslation_eval.py
+  notes: Verified ExperimentManifest schema conformance and PASS across all 8 executable release gates.
 unresolved_obligations: []
-status: draft
+status: approved

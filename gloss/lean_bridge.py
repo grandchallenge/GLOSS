@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 import subprocess
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -31,11 +32,43 @@ def _gloss_exe_path() -> Path | None:
     return None
 
 
+_CACHED_LAKE_ENV: dict[str, str] | None = None
+
+
+def _get_cached_lake_env() -> dict[str, str] | None:
+    global _CACHED_LAKE_ENV
+    if _CACHED_LAKE_ENV is not None:
+        return _CACHED_LAKE_ENV
+    try:
+        proc = subprocess.run(
+            ["lake", "env", sys.executable, "-c", "import json, os; print(json.dumps(dict(os.environ)))"],
+            cwd=SCAFFOLD_DIR,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=30.0,
+            check=False,
+        )
+        if proc.returncode == 0 and proc.stdout.strip():
+            _CACHED_LAKE_ENV = json.loads(proc.stdout.strip().splitlines()[-1])
+            return _CACHED_LAKE_ENV
+    except Exception:
+        pass
+    return None
+
+
 def run_gloss_lean(args: list[str], *, timeout_sec: float = 120.0) -> subprocess.CompletedProcess[str]:
-    """Execute `lake exe gloss <args>` (using cached lake env + compiled binary when possible)."""
-    env = os.environ.copy()
-    env["GLOSS_NO_NETWORK"] = "1"
-    cmd = ["lake", "exe", "gloss", *args]
+    """Execute compiled `gloss` binary under cached `lake env` (falling back to `lake exe gloss`)."""
+    exe = _gloss_exe_path()
+    lake_env = _get_cached_lake_env() if exe is not None else None
+    if exe is not None and lake_env is not None:
+        env = dict(lake_env)
+        env["GLOSS_NO_NETWORK"] = "1"
+        cmd = [str(exe), *args]
+    else:
+        env = os.environ.copy()
+        env["GLOSS_NO_NETWORK"] = "1"
+        cmd = ["lake", "exe", "gloss", *args]
     return subprocess.run(
         cmd,
         cwd=SCAFFOLD_DIR,

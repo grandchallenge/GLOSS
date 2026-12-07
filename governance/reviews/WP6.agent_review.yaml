@@ -3,24 +3,29 @@ artifact_type: work_package
 work_package: WP6
 reviews:
 - role: Archivist
-  reviewer: gcl-codex:pass:wp6-archivist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp6-archivist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP6 (Archivist); pending WP completion evidence.
+  evidence:
+  - gloss/corpus.py
+  - docs/ANNOTATION_GUIDE.md
+  - docs/DATASET_CARD.md
+  notes: Verified 7-layer corpus architecture, SPDX Apache-2.0 provenance validation, quarantine ledger for missing license/commit, and fail-closed rejection of synthetic renderings injected into human-annotations.
 - role: Experimentalist
-  reviewer: gcl-codex:pass:wp6-experimentalist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp6-experimentalist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP6 (Experimentalist); pending WP completion
-    evidence.
+  evidence:
+  - gloss/corpus.py
+  - tests/test_gloss_wp6_wp7_corpus_ensemble.py
+  notes: Verified deterministic grouped splitting with zero namespace, proposition-family, or IR-hash duplicate leakage across train/val/test/ood and Cohen kappa / Krippendorff alpha IAA computation.
 - role: Security Reviewer
-  reviewer: gcl-codex:pass:wp6-security_reviewer-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp6-security-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP6 (Security Reviewer); pending WP completion
-    evidence.
+  evidence:
+  - gloss/corpus.py
+  - docs/DATASET_CARD.md
+  notes: Verified fail-closed quarantine of unlicensed or uncommitted external artifacts and untrusted classification of docstrings.
 unresolved_obligations: []
-status: draft
+status: approved

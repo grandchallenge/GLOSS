@@ -1,0 +1,189 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "gloss.cli",
+    "eval",
+    "--seed",
+    "20260716"
+  ],
+  "completed_at": "2026-12-07T22:55:37Z",
+  "datasets": [
+    {
+      "count": 505,
+      "name": "wp0-wp2-505-kernel-checked-declarations",
+      "split_counts": {
+        "adversarial_mutation": 300,
+        "dev": 318,
+        "future_toolchain": 6,
+        "private_conformance": 186,
+        "public_test": 200
+      }
+    },
+    {
+      "name": "wp5-18-tactic-proof-trace-benchmark",
+      "steps": 44
+    }
+  ],
+  "environment": {
+    "offline_no_network": true,
+    "python": "3.12"
+  },
+  "git": {
+    "commit": "7f09f3a82980",
+    "dirty": false,
+    "repository": "grandchallenge/GLOSS"
+  },
+  "model": null,
+  "outputs": [
+    {
+      "kind": "benchmark_summary",
+      "sha256": "sha256:867bf7d4af096b7c7cc93e5e522c389ddeb2c6393065d9ef9d8541a27b743e79",
+      "summary": {
+        "critical_node_recall": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 499
+        },
+        "effective_coverage": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 499
+        },
+        "exact_coverage": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "mean": 1.0,
+          "n": 499
+        },
+        "failure_ledger": [],
+        "l7_summary": {
+          "all_loss_accounted": true,
+          "declaration_count": 55,
+          "family": "Gloss.SeedFixtures",
+          "level": "L7",
+          "sampled_summaries": 10
+        },
+        "leakage_audit": {
+          "layer_counts": {
+            "deterministic-renderings": 505,
+            "extracted-ir": 505
+          },
+          "leaked_contamination_groups": {},
+          "leaked_declarations": {},
+          "leaked_ir_hashes": {},
+          "passed": true,
+          "split_counts": {
+            "adversarial_mutation": 300,
+            "dev": 318,
+            "future_toolchain": 6,
+            "private_conformance": 186,
+            "public_test": 200
+          },
+          "total_records": 1010
+        },
+        "level_counts": {
+          "L0": 137,
+          "L1": 178,
+          "L2": 94,
+          "L3": 55,
+          "L4": 41,
+          "L5": 44,
+          "L6": 18,
+          "L7": 1
+        },
+        "mutation_breakdown": {
+          "change_domain": {
+            "count": 113,
+            "rejected": 113,
+            "rejection_rate": 1.0
+          },
+          "change_eq_to_iff_or_equiv": {
+            "count": 302,
+            "rejected": 302,
+            "rejection_rate": 1.0
+          },
+          "change_mem_to_subset": {
+            "count": 10,
+            "rejected": 10,
+            "rejection_rate": 1.0
+          },
+          "confuse_pointwise_uniform": {
+            "count": 5,
+            "rejected": 5,
+            "rejection_rate": 1.0
+          },
+          "drop_hypothesis": {
+            "count": 173,
+            "rejected": 173,
+            "rejection_rate": 1.0
+          },
+          "drop_negation": {
+            "count": 43,
+            "rejected": 43,
+            "rejection_rate": 1.0
+          },
+          "move_binder_scope": {
+            "count": 5,
+            "rejected": 5,
+            "rejection_rate": 1.0
+          },
+          "reverse_composition": {
+            "count": 36,
+            "rejected": 36,
+            "rejection_rate": 1.0
+          },
+          "reverse_implication": {
+            "count": 59,
+            "rejected": 59,
+            "rejection_rate": 1.0
+          },
+          "reverse_relation": {
+            "count": 60,
+            "rejected": 60,
+            "rejection_rate": 1.0
+          },
+          "swap_forall_exists": {
+            "count": 400,
+            "rejected": 400,
+            "rejection_rate": 1.0
+          },
+          "weaken_or_strengthen_relation": {
+            "count": 66,
+            "rejected": 66,
+            "rejection_rate": 1.0
+          }
+        },
+        "non_opaque_declarations": 499,
+        "partial_opaque_abstentions": 6,
+        "quarantined_corpus_items": 0,
+        "release_gates": {
+          "all_12_mutation_classes_exercised_and_rejected": true,
+          "all_alignments_valid": true,
+          "all_release_gates_passed": true,
+          "canonical_critical_recall_ge_999": true,
+          "l0_l1_fixture_count_ge_250": true,
+          "leakage_audit_passed": true,
+          "promoted_construct_rules_ge_100": true,
+          "zero_silent_critical_omissions": true
+        },
+        "schema_version": "1.0.0",
+        "total_declarations": 505
+      }
+    }
+  ],
+  "run_id": "gloss-eval-7f09f3a82980",
+  "seeds": [
+    20260716
+  ],
+  "started_at": "2026-12-07T00:00:00Z",
+  "status": "success",
+  "toolchain": {
+    "gloss_version": "1.0.0",
+    "lean_version": "v4.32.0",
+    "mathlib_version": "v4.32.0",
+    "rule_registry_hash": "sha256:40a022d500fa54fa79ce2ac9e038134979191397d378335a5e326dabd8830610"
+  }
+}
