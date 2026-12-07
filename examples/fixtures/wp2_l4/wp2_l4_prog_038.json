@@ -1,0 +1,36 @@
+{
+  "fixture_id": "wp2.l4.prog.038",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_038_opaque_binary_refl (a b : Nat) : wp2OpaqueBinary a b = wp2OpaqueBinary a b := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_038_opaque_binary_refl"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "opaque_or_unregistered_constant"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "partial",
+      "loss_accounted",
+      "exact_structural"
+    ],
+    "forbidden_mutations": [
+      "invent_terminology"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match",
+    "opaque",
+    "fallback"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 448
+  }
+}

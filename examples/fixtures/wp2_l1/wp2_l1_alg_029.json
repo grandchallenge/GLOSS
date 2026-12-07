@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l1.alg.029",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_alg_029_group_div_eq_mul_inv (G : Type) [Group G] (a b : G) : a / b = a * b⁻¹ := div_eq_mul_inv a b",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_alg_029_group_div_eq_mul_inv"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "algebra",
+    "typeclass"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 249
+  }
+}

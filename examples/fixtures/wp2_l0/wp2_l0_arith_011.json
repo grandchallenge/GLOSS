@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l0.arith.011",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_arith_011_nat_add_zero (n : Nat) : n + 0 = n := Nat.add_zero n",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_arith_011_nat_add_zero"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "arithmetic",
+    "equality"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 66
+  }
+}

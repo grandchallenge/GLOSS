@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.023",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_023_alt_forall_exists_comp (α β γ : Type) (R : α → β → Prop) (S : β → γ → Prop) (h1 : ∀ a : α, ∃ b : β, R a b) (h2 : ∀ b : β, ∃ c : γ, S b c) : ∀ a : α, ∃ c : γ, ∃ b : β, R a b ∧ S b c := fun a => let ⟨b, hab⟩ := h1 a; let ⟨c, hbc⟩ := h2 b; ⟨c, b, hab, hbc⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_023_alt_forall_exists_comp"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 143
+  }
+}

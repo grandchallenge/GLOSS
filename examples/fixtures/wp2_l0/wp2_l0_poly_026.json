@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l0.poly.026",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_poly_026_option_some_ne_none (α : Type) (a : α) : some a ≠ (none : Option α) := by intro h; cases h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_poly_026_option_some_ne_none"
+  },
+  "expectations": {
+    "critical_features": [
+      "negation",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "core",
+    "equality"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 51
+  }
+}

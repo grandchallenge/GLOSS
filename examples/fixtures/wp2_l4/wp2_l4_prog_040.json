@@ -1,0 +1,36 @@
+{
+  "fixture_id": "wp2.l4.prog.040",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_040_quot_ind_eq (α : Type) (r : α → α → Prop) (x y : α) (h : x = y) : Quot.mk r x = Quot.mk r y := congrArg (Quot.mk r) h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_040_quot_ind_eq"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "opaque_or_unregistered_constant"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "partial",
+      "loss_accounted",
+      "exact_structural"
+    ],
+    "forbidden_mutations": [
+      "invent_terminology"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match",
+    "opaque",
+    "fallback"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 450
+  }
+}

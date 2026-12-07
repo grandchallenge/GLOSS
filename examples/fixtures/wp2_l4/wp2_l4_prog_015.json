@@ -1,0 +1,33 @@
+{
+  "fixture_id": "wp2.l4.prog.015",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_015_list_head_default_cons (α : Type) (d x : α) (xs : List α) : wp2_l4_prog_013_list_head_default α d (x :: xs) = x := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_015_list_head_default_cons"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 425
+  }
+}

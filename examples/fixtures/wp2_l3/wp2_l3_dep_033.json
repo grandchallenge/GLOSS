@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.033",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_033_dep_pi_comp (α : Type) (β : α → Type) (γ : (a : α) → β a → Type) (g : (a : α) → (b : β a) → γ a b) (f : (a : α) → β a) (a : α) : (fun x : α => g x (f x)) a = g a (f a) := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_033_dep_pi_comp"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 393
+  }
+}

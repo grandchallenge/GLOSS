@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.034",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_034_forall_option_iff (α : Type) (P : Option α → Prop) : (∀ o : Option α, P o) ↔ (P none ∧ ∀ a : α, P (some a)) := ⟨fun h => ⟨h none, fun a => h (some a)⟩, fun ⟨hn, hs⟩ o => match o with | none => hn | some a => hs a⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_034_forall_option_iff"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 154
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fixture_id": "wp2.l0.prop.024",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_prop_024_imp_false_iff_not (P : Prop) : (P → False) ↔ ¬ P := Iff.rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_prop_024_imp_false_iff_not"
+  },
+  "expectations": {
+    "critical_features": [
+      "implication",
+      "negation",
+      "iff"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "logic",
+    "prop"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 24
+  }
+}

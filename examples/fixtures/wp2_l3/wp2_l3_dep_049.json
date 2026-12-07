@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.049",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_049_sum_inl_inj (α β : Type) (a1 a2 : α) (h : (Sum.inl a1 : α ⊕ β) = Sum.inl a2) : a1 = a2 := Sum.inl.inj h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_049_sum_inl_inj"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 409
+  }
+}

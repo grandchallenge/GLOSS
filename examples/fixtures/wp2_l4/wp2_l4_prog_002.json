@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l4.prog.002",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_002_nat_is_zero_zero : wp2_l4_prog_001_nat_is_zero 0 = true := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_002_nat_is_zero_zero"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 412
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l1.alg.005",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_alg_005_mul_one_class_one_mul (M : Type) [MulOneClass M] (x : M) : 1 * x = x := one_mul x",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_alg_005_mul_one_class_one_mul"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "algebra",
+    "typeclass"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 225
+  }
+}

@@ -21,6 +21,7 @@
       "governance/work_package.template.yaml",
       "scripts/bootstrap_wp0.py",
       "scripts/generate_manifest.py",
+      "scripts/generate_wp2_fixtures.py",
       "scripts/requirements-dev.txt",
       "scripts/validate_package.py"
     ],

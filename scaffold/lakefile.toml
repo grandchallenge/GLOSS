@@ -1,6 +1,6 @@
 name = "gloss"
 version = "0.1.0"
-defaultTargets = ["gloss", "Gloss", "GlossSeedFixtures"]
+defaultTargets = ["gloss", "Gloss", "GlossSeedFixtures", "GlossWP2Fixtures"]
 
 [[require]]
 name = "mathlib"
@@ -13,6 +13,10 @@ name = "Gloss"
 [[lean_lib]]
 name = "GlossSeedFixtures"
 roots = ["Gloss.SeedFixtures"]
+
+[[lean_lib]]
+name = "GlossWP2Fixtures"
+roots = ["Gloss.WP2Fixtures"]
 
 [[lean_exe]]
 name = "gloss"

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.026",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_026_subtype_map_val (α β : Type) (P : α → Prop) (Q : β → Prop) (f : α → β) (hf : ∀ x : α, P x → Q (f x)) (s : {x : α // P x}) : (⟨f s.val, hf s.val s.property⟩ : {y : β // Q y}).val = f s.val := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_026_subtype_map_val"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 386
+  }
+}

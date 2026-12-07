@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.003",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_003_forall_swap (α β : Type) (R : α → β → Prop) : (∀ x : α, ∀ y : β, R x y) ↔ (∀ y : β, ∀ x : α, R x y) := ⟨fun h y x => h x y, fun h x y => h y x⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_003_forall_swap"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 123
+  }
+}

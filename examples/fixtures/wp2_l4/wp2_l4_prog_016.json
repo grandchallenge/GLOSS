@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l4.prog.016",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_016_ite_true (α : Type) (P : Prop) [Decidable P] (a b : α) (h : P) : (if P then a else b) = a := if_pos h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_016_ite_true"
+  },
+  "expectations": {
+    "critical_features": [
+      "match",
+      "equality",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 426
+  }
+}

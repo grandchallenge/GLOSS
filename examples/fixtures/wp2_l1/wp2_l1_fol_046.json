@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.046",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_046_exists_const_inhabited (α : Type) [Inhabited α] (P : Prop) : (∃ _ : α, P) ↔ P := ⟨fun ⟨_, p⟩ => p, fun p => ⟨default, p⟩⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_046_exists_const_inhabited"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 166
+  }
+}

@@ -948,8 +948,11 @@ partial def traverseExpr
       let (nid, sh) := makeNodeId cfg.normalizationProfile treePath "application" none "higher_order" childShs
       modify fun s => {
         s with nodes := s.nodes.push {
-          id := nid, kind := "application", children := childIds, headSymbol := headLabel,
-          importance := "material", payload := #[("higher_order", Json.bool true)]
+          id := nid, kind := "application", children := childIds, headSymbol := none,
+          importance := "material",
+          payload := match headLabel with
+            | some lbl => #[("higher_order", Json.bool true), ("head_display_name", Json.str lbl)]
+            | none => #[("higher_order", Json.bool true)]
         }
       }
       pure (nid, sh)

@@ -63,7 +63,7 @@ unsafe def main (args : List String) : IO UInt32 := do
       let commit := flags.getD "commit" "local"
       let includeVal := (flags.getD "include-value" "false") == "true"
       let cfg : Gloss.ExtractionConfig := {
-        normalizationProfile := profile
+        normalizationProfile := "surface_preserving"
         includeDefinitionValue := includeVal
         projectCommit := commit
         extractorCommit := commit

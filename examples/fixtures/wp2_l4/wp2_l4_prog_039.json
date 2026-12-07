@@ -1,0 +1,36 @@
+{
+  "fixture_id": "wp2.l4.prog.039",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_039_opaque_pred_imp (n : Nat) (h : wp2OpaquePred n) : wp2OpaquePred n := h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_039_opaque_pred_imp"
+  },
+  "expectations": {
+    "critical_features": [
+      "implication",
+      "opaque_or_unregistered_constant"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "partial",
+      "loss_accounted",
+      "exact_structural"
+    ],
+    "forbidden_mutations": [
+      "invent_terminology"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match",
+    "opaque",
+    "fallback"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 449
+  }
+}

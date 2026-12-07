@@ -1,0 +1,33 @@
+{
+  "fixture_id": "wp2.l4.prog.022",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l4_prog_022_nat_clamp_zero_eq (n : Nat) : wp2_l4_prog_021_nat_clamp_zero n = n := by unfold wp2_l4_prog_021_nat_clamp_zero; split <;> simp_all",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_022_nat_clamp_zero_eq"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 432
+  }
+}

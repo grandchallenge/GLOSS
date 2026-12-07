@@ -1,0 +1,36 @@
+{
+  "fixture_id": "wp2.l0.poly.024",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_poly_024_let_pair_fst (α β : Type) (a : α) (b : β) : (let p := (a, b); p.1) = a := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_poly_024_let_pair_fst"
+  },
+  "expectations": {
+    "critical_features": [
+      "let",
+      "tuple",
+      "projection",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "core",
+    "equality"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 49
+  }
+}

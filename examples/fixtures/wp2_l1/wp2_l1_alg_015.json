@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l1.alg.015",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_alg_015_add_monoid_zero_nsmul (A : Type) [AddMonoid A] (x : A) : 0 • x = 0 := zero_nsmul x",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_alg_015_add_monoid_zero_nsmul"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "algebra",
+    "typeclass"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 235
+  }
+}
