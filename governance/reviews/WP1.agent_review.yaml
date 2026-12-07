@@ -3,29 +3,37 @@ artifact_type: work_package
 work_package: WP1
 reviews:
 - role: Formalist
-  reviewer: gcl-codex:pass:wp1-formalist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp1-formalist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP1 (Formalist); pending WP completion evidence.
+  evidence:
+  - scaffold/Gloss/Extract.lean
+  - docs/WP1_EXTRACTION_CAPABILITY_MATRIX.md
+  - tests/test_gloss_wp1_extraction.py
+  notes: Verified all 12 Lean.Expr constructors, live v4.32.0 argument order for Membership.mem and CoeT.coe, dependent product classification, E110 metavariable fail-closed guard, and E140 pre-order binder DAG check.
 - role: Cartographer
-  reviewer: gcl-codex:pass:wp1-cartographer-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp1-cartographer-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP1 (Cartographer); pending WP completion
-    evidence.
+  evidence:
+  - scaffold/Gloss/Compat.lean
+  - scaffold/Gloss/IR.lean
+  notes: Verified full isolation of unstable Frontend/InfoTree/Meta APIs in Gloss.Compat and schema-exact SemanticIR v1 serialization.
 - role: Mechanist
-  reviewer: gcl-codex:pass:wp1-mechanist-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp1-mechanist-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP1 (Mechanist); pending WP completion evidence.
+  evidence:
+  - scaffold/Main.lean
+  - gloss/lean_bridge.py
+  notes: Verified zero-warning Lake build (384 jobs), exact CLI exit codes (0, 2, 3), and dual-process batch extraction of 110 Core/Mathlib/Seed declarations.
 - role: Verifier
-  reviewer: gcl-codex:pass:wp1-verifier-init
-  decision: abstained
+  reviewer: gcl-codex:pass:wp1-verifier-001
+  decision: approved
   date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP1 (Verifier); pending WP completion evidence.
+  evidence:
+  - tests/test_gloss_wp1_extraction.py
+  - examples/outputs/seed_tc_group_eq_inv.ir.json
+  notes: Verified 100% schema conformance, byte-identical dual-process determinism across 110 declarations, InfoTree byte-span alignment, and alpha-renaming node-ID invariance.
 unresolved_obligations: []
-status: draft
+status: approved

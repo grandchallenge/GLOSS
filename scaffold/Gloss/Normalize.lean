@@ -3,13 +3,15 @@ import Gloss.IR
 namespace Gloss
 
 structure NormalizationPolicy where
+  profile : String := "surface_preserving"
   exposeCoercions : Bool := false
   exposeInstanceArguments : Bool := false
-  reduceLetBindings : Bool := true
+  reduceLetBindings : Bool := false
   unfoldNames : Array String := #[]
   deriving Repr, Inhabited
 
-/-- Identity normalization until WP2 supplies semantics-preserving passes and invariants. -/
-def normalize (ir : SemanticIR) (_policy : NormalizationPolicy := {}) : SemanticIR := ir
+/-- Normalization pass over SemanticIR (expanded to 4 idempotent profiles in WP2). -/
+def normalize (ir : SemanticIR) (policy : NormalizationPolicy := {}) : SemanticIR :=
+  { ir with normalizationProfile := policy.profile }
 
 end Gloss

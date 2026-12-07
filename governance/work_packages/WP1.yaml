@@ -4,14 +4,11 @@ owner: Formalist
 dependencies:
 - WP0
 deliverables:
-- scaffold/Gloss/Compat.lean and scaffold/Gloss/Extract.lean supporting Environment
-  and InfoTree paths
+- scaffold/Gloss/Compat.lean and scaffold/Gloss/Extract.lean supporting Environment and InfoTree paths
 - docs/WP1_EXTRACTION_CAPABILITY_MATRIX.md with API-volatility assessment
-- 100+ extracted Lean/Mathlib declarations with deterministic output and E100-E190
-  diagnostics
+- 100+ extracted Lean/Mathlib declarations with deterministic output and E100-E190 diagnostics
 acceptance_criteria:
-- All core Lean.Expr constructors are traversed or captured via typed opaque_lean_expr
-  fallback.
+- All core Lean.Expr constructors are traversed or captured via typed opaque_lean_expr fallback.
 - Unresolved metavariables are rejected/reported with E110.
 - Dual-process extraction of 100+ declarations yields byte-identical canonical JSON.
 required_reviews:
@@ -19,6 +16,14 @@ required_reviews:
 - Cartographer
 - Mechanist
 - Verifier
-evidence: []
+evidence:
+- scaffold/Gloss/Compat.lean
+- scaffold/Gloss/IR.lean
+- scaffold/Gloss/Extract.lean
+- scaffold/Main.lean
+- docs/WP1_EXTRACTION_CAPABILITY_MATRIX.md
+- examples/manifests/wp1_110_declarations.txt
+- examples/outputs/seed_tc_group_eq_inv.ir.json
+- tests/test_gloss_wp1_extraction.py
 unresolved_obligations: []
-status: planned
+status: complete
