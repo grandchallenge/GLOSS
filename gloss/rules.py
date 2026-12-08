@@ -89,11 +89,14 @@ def lint_rule(rule: dict[str, Any]) -> list[str]:
 
     if rule["status"] == "approved":
         reviewers = set(rule.get("review") or [])
-        required = {"Formalist", "Grammarian", "Verifier", "Steward"}
+        required = {"Formalist", "Grammarian", "Adversary", "Verifier", "Steward"}
         if not required.issubset(reviewers):
             issues.append(
                 f"rule {rule['rule_id']}: approved rule missing required Council reviews {sorted(required - reviewers)}"
             )
+        proposer = str((rule.get("provenance") or {}).get("proposer") or "")
+        if proposer in {"Steward"} or (reviewers == {proposer}):
+            issues.append(f"rule {rule['rule_id']}: proposer {proposer!r} cannot self-approve a rule")
     if rule["status"] == "deprecated" and not rule.get("replacement_rule_id"):
         issues.append(f"rule {rule['rule_id']}: deprecated rule must record replacement_rule_id tombstone")
 
@@ -163,15 +166,159 @@ class RuleRegistry:
             out = [r for r in out if r["class"] == rule_class]
         return copy.deepcopy(out)
 
-    def match_rule(self, node: dict[str, Any]) -> dict[str, Any] | None:
+    def _normalize_type_sig(self, s: str) -> str:
+        return re.sub(r"\s+", " ", s.replace("→", "->").replace("(", "").replace(")", "")).strip()
+
+    def _format_type_node(
+        self,
+        tid: str | None,
+        node_map: dict[str, dict[str, Any]],
+        depth: int = 0,
+    ) -> str:
+        if not tid or tid not in node_map or depth > 8:
+            return ""
+        tn = node_map[tid]
+        tk = tn.get("kind")
+        cs = tn.get("children") or []
+        pay = tn.get("payload") or {}
+        if tk == "constant":
+            return str(tn.get("head_symbol") or "")
+        if tk == "variable":
+            return str(pay.get("display_name") or "")
+        if tk == "sort":
+            return str(pay.get("sort_family") or "Type")
+        if tk in {"forall", "implication"} and len(cs) == 2:
+            d = self._format_type_node(cs[0], node_map, depth + 1)
+            c = self._format_type_node(cs[1], node_map, depth + 1)
+            return f"{d} -> {c}" if d and c else ""
+        if tk in {"application", "constructor"}:
+            head = str(tn.get("head_symbol") or "")
+            args = [self._format_type_node(c, node_map, depth + 1) for c in cs]
+            return " ".join([x for x in [head, *args] if x])
+        return ""
+
+    def _collect_node_type_context(
+        self,
+        node: dict[str, Any],
+        *,
+        ir: dict[str, Any] | None,
+        node_map: dict[str, dict[str, Any]] | None,
+        binder_map: dict[str, dict[str, Any]] | None,
+    ) -> set[str]:
+        sigs: set[str] = set()
+        nmap = node_map or ({n["id"]: n for n in (ir.get("nodes") or [])} if ir else {})
+        bmap = binder_map or ({b["id"]: b for b in (ir.get("binders") or [])} if ir else {})
+
+        if node.get("type_node"):
+            s = self._format_type_node(node["type_node"], nmap)
+            if s:
+                sigs.add(self._normalize_type_sig(s))
+
+        for cid in node.get("children") or []:
+            cn = nmap.get(cid, {})
+            if cn.get("type_node"):
+                s = self._format_type_node(cn["type_node"], nmap)
+                if s:
+                    sigs.add(self._normalize_type_sig(s))
+            if cn.get("kind") == "variable":
+                bid = (cn.get("payload") or {}).get("binder_id") or ((cn.get("binder_ids") or [None])[0])
+                b = bmap.get(bid, {}) if bid else {}
+                if b.get("type_node"):
+                    s = self._format_type_node(b["type_node"], nmap)
+                    if s:
+                        sigs.add(self._normalize_type_sig(s))
+            elif cn.get("kind") == "constant" and cn.get("head_symbol") and ir:
+                for sym in ir.get("symbols") or []:
+                    if sym.get("qualified_name") == cn["head_symbol"] and sym.get("type_fingerprint"):
+                        sigs.add(self._normalize_type_sig(str(sym["type_fingerprint"])))
+
+        if ir:
+            for b in ir.get("binders") or []:
+                if b.get("binder_kind") == "instance" and b.get("type_node"):
+                    s = self._format_type_node(b["type_node"], nmap)
+                    if s:
+                        sigs.add(self._normalize_type_sig(s))
+            head = node.get("head_symbol")
+            for sym in ir.get("symbols") or []:
+                if sym.get("qualified_name") == head and sym.get("type_fingerprint"):
+                    sigs.add(self._normalize_type_sig(str(sym["type_fingerprint"])))
+
+        return {s for s in sigs if s}
+
+    def _satisfies_preconditions(
+        self,
+        preconditions: list[str],
+        node: dict[str, Any],
+        *,
+        in_prop: bool | None = None,
+    ) -> bool:
+        for raw_pre in preconditions:
+            pre = raw_pre.strip()
+            if pre.startswith("importance=="):
+                if node.get("importance") != pre.split("==", 1)[1].strip():
+                    return False
+            elif pre.startswith("arity=="):
+                if str(len(node.get("children") or [])) != pre.split("==", 1)[1].strip():
+                    return False
+            elif pre.startswith("kind=="):
+                if node.get("kind") != pre.split("==", 1)[1].strip():
+                    return False
+            elif pre == "in_prop":
+                if in_prop is not True:
+                    return False
+            elif pre == "not_in_prop":
+                if in_prop is not False:
+                    return False
+            elif pre == "has_binder":
+                if not (node.get("binder_ids") or []):
+                    return False
+            elif pre == "higher_order":
+                if not (node.get("payload") or {}).get("higher_order"):
+                    return False
+            else:
+                # Fail closed on unrecognized precondition predicate!
+                return False
+        return True
+
+    def match_rule(
+        self,
+        node: dict[str, Any],
+        *,
+        ir: dict[str, Any] | None = None,
+        node_map: dict[str, dict[str, Any]] | None = None,
+        binder_map: dict[str, dict[str, Any]] | None = None,
+        in_prop: bool | None = None,
+    ) -> dict[str, Any] | None:
         head = node.get("head_symbol")
         if not head:
             return None
         children = node.get("children") or []
         candidates = self._by_head_arity.get((head, len(children)), [])
+        type_sigs: set[str] | None = None
         for r in candidates:
-            nkind = r["match"].get("node_kind")
+            m = r["match"]
+            nkind = m.get("node_kind")
             if nkind and nkind != node["kind"]:
+                continue
+            t_constraints = list(m.get("type_constraints") or [])
+            if t_constraints:
+                # Fail closed when type context is absent or any constraint is unsatisfied
+                if ir is None and node_map is None and binder_map is None:
+                    continue
+                if type_sigs is None:
+                    type_sigs = self._collect_node_type_context(
+                        node,
+                        ir=ir,
+                        node_map=node_map,
+                        binder_map=binder_map,
+                    )
+                if not all(
+                    any(self._normalize_type_sig(tc) == sig or self._normalize_type_sig(tc) in sig for sig in type_sigs)
+                    for tc in t_constraints
+                ):
+                    continue
+            preconds = list(m.get("preconditions") or [])
+            if preconds and not self._satisfies_preconditions(preconds, node, in_prop=in_prop):
                 continue
             return r
         return None
@@ -182,8 +329,15 @@ class RuleRegistry:
         renderer: Any,
         *,
         mode: str = "mathematical",
+        in_prop: bool | None = None,
     ) -> tuple[str, list[str]] | None:
-        rule = self.match_rule(node)
+        rule = self.match_rule(
+            node,
+            ir=getattr(renderer, "ir", None),
+            node_map=getattr(renderer, "node_map", None),
+            binder_map=getattr(renderer, "binder_map", None),
+            in_prop=in_prop,
+        )
         if rule is None:
             return None
 

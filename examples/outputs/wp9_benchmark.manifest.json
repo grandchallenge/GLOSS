@@ -7,17 +7,17 @@
     "--seed",
     "20260716"
   ],
-  "completed_at": "2026-12-07T22:55:37Z",
+  "completed_at": "2026-12-08T07:50:00Z",
   "datasets": [
     {
       "count": 505,
       "name": "wp0-wp2-505-kernel-checked-declarations",
       "split_counts": {
-        "adversarial_mutation": 300,
-        "dev": 318,
+        "adversarial_mutation": 158,
+        "dev": 570,
         "future_toolchain": 6,
-        "private_conformance": 186,
-        "public_test": 200
+        "private_conformance": 200,
+        "public_test": 76
       }
     },
     {
@@ -30,7 +30,7 @@
     "python": "3.12"
   },
   "git": {
-    "commit": "7f09f3a82980",
+    "commit": "072f9cb02967",
     "dirty": false,
     "repository": "grandchallenge/GLOSS"
   },
@@ -38,7 +38,7 @@
   "outputs": [
     {
       "kind": "benchmark_summary",
-      "sha256": "sha256:867bf7d4af096b7c7cc93e5e522c389ddeb2c6393065d9ef9d8541a27b743e79",
+      "sha256": "sha256:787a811e439176677a54e868e019816be9c63c11bc35903095dc5ba1c3fea396",
       "summary": {
         "critical_node_recall": {
           "ci_high": 1.0,
@@ -71,16 +71,17 @@
             "deterministic-renderings": 505,
             "extracted-ir": 505
           },
+          "leaked_alpha_signatures": {},
           "leaked_contamination_groups": {},
           "leaked_declarations": {},
           "leaked_ir_hashes": {},
           "passed": true,
           "split_counts": {
-            "adversarial_mutation": 300,
-            "dev": 318,
+            "adversarial_mutation": 158,
+            "dev": 570,
             "future_toolchain": 6,
-            "private_conformance": 186,
-            "public_test": 200
+            "private_conformance": 200,
+            "public_test": 76
           },
           "total_records": 1010
         },
@@ -126,8 +127,8 @@
             "rejection_rate": 1.0
           },
           "move_binder_scope": {
-            "count": 5,
-            "rejected": 5,
+            "count": 12,
+            "rejected": 12,
             "rejection_rate": 1.0
           },
           "reverse_composition": {
@@ -174,7 +175,7 @@
       }
     }
   ],
-  "run_id": "gloss-eval-7f09f3a82980",
+  "run_id": "gloss-eval-072f9cb02967",
   "seeds": [
     20260716
   ],
@@ -184,6 +185,6 @@
     "gloss_version": "1.0.0",
     "lean_version": "v4.32.0",
     "mathlib_version": "v4.32.0",
-    "rule_registry_hash": "sha256:40a022d500fa54fa79ce2ac9e038134979191397d378335a5e326dabd8830610"
+    "rule_registry_hash": "sha256:2a2697d4190c038b56c6e8767b80c685072c5910863973cc027863f2b27a47e7"
   }
 }

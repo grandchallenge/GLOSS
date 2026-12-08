@@ -25,7 +25,7 @@ reviews:
   evidence:
   - gloss/mutations.py
   - docs/BENCHMARK_REPORT.md
-  notes: Verified 1,272 contrastive semantic mutations across all 12 classes with mutated node IDs, intended semantic effects, and 100.0% per-class rejection.
+  notes: Verified 1,279 contrastive semantic mutations across all 12 classes with distinct AST transformations, mutated node IDs, intended semantic effects, and 100.0% per-class rejection.
 - role: Verifier
   reviewer: gcl-codex:pass:wp8-verifier-001
   decision: approved

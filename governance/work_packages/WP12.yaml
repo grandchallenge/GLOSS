@@ -19,18 +19,25 @@ deliverables:
 - RELEASE_REPORT.md, docs/MIGRATION_GUIDE.md, docs/COMPATIBILITY_REPORT.md, docs/RESEARCH_REPORT.md
 - Independent clean-room reproduction script and verified release checklist
 acceptance_criteria:
-- All WP0-WP12 acceptance criteria map to executed command evidence and schema-validated
-  artifacts.
-- Zero open critical Council obligations remain; human-annotation and full-scale training
-  boundaries are transparently documented.
-- Clean-room verification reproduces schemas, Lean build, deterministic fixtures,
-  and benchmark gates.
+- All WP0-WP12 acceptance criteria map to executed command evidence and schema-validated artifacts.
+- Zero open critical Council obligations remain; human-annotation and full-scale training boundaries are transparently documented.
+- Clean-room verification reproduces schemas, Lean build, deterministic fixtures, and benchmark gates.
 required_reviews:
 - Steward
 - Referee
 - Adversary
 - Amanuensis
 - Verifier
-evidence: []
+evidence:
+- RELEASE_REPORT.md
+- docs/RESEARCH_REPORT.md
+- docs/MIGRATION_GUIDE.md
+- docs/COMPATIBILITY_REPORT.md
+- docs/BENCHMARK_REPORT.md
+- docs/TRACEABILITY_MATRIX.md
+- docs/SBOM.cdx.json
+- governance/RELEASE_CHECKLIST.md
+- MANIFEST.sha256
+- tests/test_gloss_wp12_release_and_cleanroom.py
 unresolved_obligations: []
-status: planned
+status: complete

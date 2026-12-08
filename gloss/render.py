@@ -255,6 +255,7 @@ class DeterministicRenderer:
                 node,
                 self,
                 mode=self.mode,
+                in_prop=in_prop,
             )
             if matched is not None:
                 return matched

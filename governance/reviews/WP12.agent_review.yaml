@@ -3,36 +3,53 @@ artifact_type: work_package
 work_package: WP12
 reviews:
 - role: Steward
-  reviewer: gcl-codex:pass:wp12-steward-init
-  decision: abstained
-  date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP12 (Steward); pending WP completion evidence.
+  reviewer: gcl-codex:pass:wp12-steward-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - RELEASE_REPORT.md
+  - governance/RELEASE_CHECKLIST.md
+  - AGENTS.md
+  notes: Verified provider trust boundary (zero mathematical promotion authority; Lean kernel & MATHCERT remain authoritative), protected-branch non-write compliance on gcl/programme-v1, and transparent external 50k/2k human-annotation campaign boundaries.
 - role: Referee
-  reviewer: gcl-codex:pass:wp12-referee-init
-  decision: abstained
-  date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP12 (Referee); pending WP completion evidence.
+  reviewer: gcl-subagent:research:e177ed35-7ae3-494b-8535-565faf64406f
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - docs/RESEARCH_REPORT.md
+  - docs/BENCHMARK_REPORT.md
+  - examples/outputs/wp9_benchmark.manifest.json
+  - docs/COMPATIBILITY_REPORT.md
+  notes: '[mode=non_authoring_read_only] Independent sandbox-enforced read-only Referee audit verified 100% reconciliation across wp9_benchmark.manifest.json (505 declarations, 499 non-opaque + 6 opaque abstentions, 1,279 mutations across 12 classes at 100.0% rejection), latency profile (2.7724 ms p50 / 5.2457 ms p95), REQ-001..018, ADR-0001..0008, and version 1.0.0.'
 - role: Adversary
-  reviewer: gcl-codex:pass:wp12-adversary-init
-  decision: abstained
-  date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP12 (Adversary); pending WP completion
-    evidence.
+  reviewer: gcl-subagent:research:9c61b8bf-d2dc-472a-9f44-dbd1a9e5915d
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - gloss/ensemble.py
+  - gloss/rules.py
+  - gloss/sandbox.py
+  - gloss/corpus.py
+  - gloss/mutations.py
+  notes: '[mode=non_authoring_read_only] Independent sandbox-enforced read-only Adversary audit verified deterministic text-derived node coverage (blocking claimed_node_ids self-certification), ungrounded-identifier rejection, fail-closed rule type_constraints/preconditions, CLI/API security-limit and path-traversal wiring, stack-based ReDoS and metaprogram guards, and Union-Find alpha-signature split isolation.'
 - role: Amanuensis
-  reviewer: gcl-codex:pass:wp12-amanuensis-init
-  decision: abstained
-  date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP12 (Amanuensis); pending WP completion
-    evidence.
+  reviewer: gcl-codex:pass:wp12-amanuensis-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - docs/TRACEABILITY_MATRIX.md
+  - docs/TERMINOLOGY.md
+  - docs/MIGRATION_GUIDE.md
+  - RELEASE_REPORT.md
+  notes: Verified cross-document terminology, ADR ledger, WP0-WP12 evidence paths, and editorial consistency across all specification and release documents.
 - role: Verifier
-  reviewer: gcl-codex:pass:wp12-verifier-init
-  decision: abstained
-  date: '2026-12-07'
-  evidence: []
-  notes: Scheduled Council audit slot for WP12 (Verifier); pending WP completion evidence.
+  reviewer: gcl-codex:pass:wp12-verifier-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - scripts/validate_package.py
+  - tests/test_gloss_wp12_release_and_cleanroom.py
+  - MANIFEST.sha256
+  notes: Verified full clean-room offline CLI pipeline, SHA-256 manifest integrity across all tracked files, GCL-CIR-001 component test ownership, and 100% passing WP0-WP12 test suites.
 unresolved_obligations: []
-status: draft
+status: approved

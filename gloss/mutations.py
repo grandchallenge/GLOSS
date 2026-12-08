@@ -85,7 +85,7 @@ def generate_mutations(ir: dict[str, Any]) -> list[dict[str, Any]]:
                 add_mut("swap_forall_exists", nid, "Swapped universal quantifier (forall) to existential (exists).", m_swap)
                 break
 
-    # 4. move_binder_scope & 12. confuse_pointwise_uniform (separate pass so inner post-order foralls don't mask outer forall-exists)
+    # 12. confuse_pointwise_uniform (`forall x, exists y, P` -> `exists y, forall x, P`)
     for n in nodes:
         if n["kind"] == "forall" and (n.get("payload") or {}).get("product_class") == "universal_quantifier":
             role = (n.get("payload") or {}).get("semantic_role")
@@ -143,13 +143,71 @@ def generate_mutations(ir: dict[str, Any]) -> list[dict[str, Any]]:
                             "Swapped pointwise forall-exists into uniform exists-forall.",
                             m_unif,
                         )
-                        add_mut(
-                            "move_binder_scope",
-                            cid,
-                            "Moved inner bound variable across outer quantifier scope boundary.",
-                            copy.deepcopy(m_unif),
-                        )
                         break
+
+    # 4. move_binder_scope (distinct AST from confuse_pointwise_uniform: widen quantifier scope across `->` or `not`:
+    # e.g. `(forall x : A, P x) -> Q` ==> `forall x : A, (P x -> Q)`, or `not (exists x : A, P x)` ==> `exists x : A, not (P x)`)
+    for n in nodes:
+        if n["kind"] == "implication" and not n.get("binder_ids") and len(n.get("children") or []) == 2:
+            imp_id = n["id"]
+            lhs_node = nmap_orig.get(n["children"][0], {})
+            rhs_id = n["children"][1]
+            if (
+                lhs_node.get("kind") in {"forall", "exists"}
+                and (
+                    lhs_node.get("kind") == "exists"
+                    or (
+                        (lhs_node.get("payload") or {}).get("product_class") == "universal_quantifier"
+                        and (lhs_node.get("payload") or {}).get("semantic_role") == "term_variable"
+                    )
+                )
+                and len(lhs_node.get("children") or []) == 2
+            ):
+                q_id = lhs_node["id"]
+                dom_id, q_body_id = lhs_node["children"]
+                m_scope = copy.deepcopy(ir)
+                m_nmap = {mn["id"]: mn for mn in m_scope["nodes"]}
+                # Replace `imp_id` at parent/root with `q_id`, and make `imp_id` (`q_body -> rhs`) the body of `q_id`!
+                if m_scope["root_node"] == imp_id:
+                    m_scope["root_node"] = q_id
+                    m_scope["declaration"]["type_node"] = q_id
+                else:
+                    for pn in m_scope["nodes"]:
+                        if pn["id"] != q_id:
+                            _replace_child(pn, imp_id, q_id)
+                m_nmap[imp_id]["children"] = [q_body_id, rhs_id]
+                m_nmap[q_id]["children"] = [dom_id, imp_id]
+                add_mut(
+                    "move_binder_scope",
+                    q_id,
+                    f"Widened {lhs_node['kind']} binder scope across implication boundary ((Q x -> R) vs Q x (.. -> R)).",
+                    m_scope,
+                )
+                break
+        elif n["kind"] == "not" and len(n.get("children") or []) == 1:
+            not_id = n["id"]
+            inner = nmap_orig.get(n["children"][0], {})
+            if inner.get("kind") in {"forall", "exists"} and len(inner.get("children") or []) == 2:
+                q_id = inner["id"]
+                dom_id, q_body_id = inner["children"]
+                m_scope = copy.deepcopy(ir)
+                m_nmap = {mn["id"]: mn for mn in m_scope["nodes"]}
+                if m_scope["root_node"] == not_id:
+                    m_scope["root_node"] = q_id
+                    m_scope["declaration"]["type_node"] = q_id
+                else:
+                    for pn in m_scope["nodes"]:
+                        if pn["id"] != q_id:
+                            _replace_child(pn, not_id, q_id)
+                m_nmap[not_id]["children"] = [q_body_id]
+                m_nmap[q_id]["children"] = [dom_id, not_id]
+                add_mut(
+                    "move_binder_scope",
+                    q_id,
+                    f"Moved {inner['kind']} binder outside negation scope boundary.",
+                    m_scope,
+                )
+                break
 
     for n in nodes:
         if n["kind"] == "exists" and len(n.get("children") or []) == 2 and not any(r["mutation_class"] == "swap_forall_exists" for r in results):

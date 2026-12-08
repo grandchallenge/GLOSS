@@ -10,7 +10,7 @@ private def usage : String :=
   "  lake exe gloss extract --module <Mod1,Mod2> --declaration <Name> [--profile <Profile>] [--commit <SHA>] [--output <Path>]\n" ++
   "  lake exe gloss extract-source --file <LeanFile> --declaration <Name> [--profile <Profile>] [--commit <SHA>] [--output <Path>]\n" ++
   "  lake exe gloss batch --module <Mod1,Mod2> --manifest <DeclListFile> --output <JsonlPath> [--profile <Profile>] [--commit <SHA>]\n" ++
-  "  lake exe gloss render --input <IRJsonPath> [--mode <canonical|spoken>] [--format <json|text>] [--verbosity <standard|compact|expanded|debug>] [--output <Path>]\n" ++
+  "  lake exe gloss render --input <IRJsonPath> [--mode <canonical|spoken>] [--format <json|text>] [--verbosity <standard|compact|expanded|debug>] [--disallow-partial] [--output <Path>]\n" ++
   "  lake exe gloss trace-source --file <LeanFile> --declaration <Name> [--output <Path>]"
 
 private partial def parseFlags (args : List String) (acc : Std.HashMap String String := ∅) :
@@ -20,6 +20,9 @@ private partial def parseFlags (args : List String) (acc : Std.HashMap String St
   | "--no-network" :: rest => parseFlags rest (acc.insert "no-network" "true")
   | "--deterministic" :: rest => parseFlags rest (acc.insert "deterministic" "true")
   | "--include-value" :: rest => parseFlags rest (acc.insert "include-value" "true")
+  | "--disallow-partial" :: "true" :: rest => parseFlags rest (acc.insert "disallow-partial" "true")
+  | "--disallow-partial" :: "false" :: rest => parseFlags rest (acc.insert "disallow-partial" "false")
+  | "--disallow-partial" :: rest => parseFlags rest (acc.insert "disallow-partial" "true")
   | flag :: val :: rest =>
     if flag.startsWith "--" then
       parseFlags rest (acc.insert (flag.drop 2).toString val)

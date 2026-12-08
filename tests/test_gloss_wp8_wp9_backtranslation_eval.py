@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+import tempfile
 import unittest
 
 from gloss.backtranslate import (
@@ -93,14 +94,20 @@ class GlossWP8WP9BacktranslationAndEvalTest(unittest.TestCase):
             self.assertGreaterEqual(results["mutation_breakdown"][mc]["count"], 1, f"Mutation class {mc} had 0 cases")
             self.assertEqual(results["mutation_breakdown"][mc]["rejection_rate"], 1.0)
 
-        # Persist reproducible manifest & generated report
-        (ROOT / "examples/outputs/wp9_benchmark.manifest.json").write_bytes(
-            canonical_dumps(exp_manifest, pretty=True).encode("utf-8")
-        )
-        report_md = generate_report_from_manifest(exp_manifest)
-        (ROOT / "docs/BENCHMARK_REPORT.md").write_bytes(report_md.encode("utf-8"))
-        self.assertIn("Canonical Critical-Node Recall", report_md)
-        self.assertIn("PASS", report_md)
+        # Verify generated report matches schema & committed benchmark report structure without mutating tracked files during tests
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            tmp_man = tdir / "wp9_benchmark.manifest.json"
+            tmp_rep = tdir / "BENCHMARK_REPORT.md"
+            tmp_man.write_bytes(canonical_dumps(exp_manifest, pretty=True).encode("utf-8"))
+            report_md = generate_report_from_manifest(exp_manifest)
+            tmp_rep.write_bytes(report_md.encode("utf-8"))
+            self.assertIn("Canonical Critical-Node Recall", report_md)
+            self.assertIn("PASS", report_md)
+
+        committed_man = json.loads((ROOT / "examples/outputs/wp9_benchmark.manifest.json").read_text(encoding="utf-8"))
+        self.assertEqual(validate_instance(committed_man, "experiment_manifest"), [])
+        self.assertEqual(committed_man["status"], "success")
 
 
 if __name__ == "__main__":

@@ -34,6 +34,7 @@ compatibility:
 review:
 - Formalist
 - Grammarian
+- Adversary
 - Verifier
 - Steward
 replacement_rule_id: null

@@ -385,7 +385,7 @@ def main() -> int:
                 "lean_min": "v4.32.0",
                 "lean_max": "v4.33.x",
             },
-            "review": ["Formalist", "Grammarian", "Verifier", "Steward"],
+            "review": ["Formalist", "Grammarian", "Adversary", "Verifier", "Steward"],
             "replacement_rule_id": None,
         }
         validator.validate(record)

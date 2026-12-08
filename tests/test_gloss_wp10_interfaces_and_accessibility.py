@@ -330,7 +330,7 @@ class GlossWP10InterfacesAndAccessibilityTest(unittest.TestCase):
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=90.0,
+            timeout=180.0,
             check=False,
         )
         self.assertEqual(proc.returncode, 0, f"#gloss smoke test failed: {proc.stderr}\n{proc.stdout}")

@@ -140,8 +140,9 @@ def run_benchmark_suite(
     proof_trace: dict[str, Any],
     *,
     rule_registry: RuleRegistry | None = None,
-    git_commit: str = "local",
+    git_commit: str = "7f09f3a82980",
     seed: int = 20260716,
+    completed_at: str | None = None,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
     """Run L0-L7 evaluation, 12-class mutation rejection audit, corpus leakage audit, and release gates.
     Returns `(experiment_manifest, benchmark_results)`.
@@ -251,7 +252,7 @@ def run_benchmark_suite(
     manifest = {
         "run_id": f"gloss-eval-{git_commit[:12]}",
         "started_at": started_at,
-        "completed_at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "completed_at": completed_at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "git": {
             "repository": "grandchallenge/GLOSS",
             "commit": git_commit,
@@ -335,7 +336,7 @@ def generate_report_from_manifest(manifest: dict[str, Any]) -> str:
             "|---|---|---|---|",
         ]
     )
-    for mc, row in summary["mutation_breakdown"].items():
+    for mc, row in sorted(summary["mutation_breakdown"].items()):
         lines.append(f"| `{mc}` | `{row['count']}` | `{row['rejected']}` | `{row['rejection_rate']:.4f}` |")
 
     lines.extend(
@@ -347,7 +348,7 @@ def generate_report_from_manifest(manifest: dict[str, Any]) -> str:
             "|---|---|",
         ]
     )
-    for gname, gval in gates.items():
+    for gname, gval in sorted(gates.items()):
         lines.append(f"| `{gname}` | `{'PASS' if gval else 'FAIL'}` |")
 
     lines.extend(

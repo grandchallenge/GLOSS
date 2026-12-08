@@ -74,12 +74,27 @@ class GlossWP4RuleRegistryTest(unittest.TestCase):
         with self.assertRaises(RuleCollisionError):
             RuleRegistry([*reg.active_rules, colliding])
 
-        # 2. Stricter type_constraint overrides generic construct cleanly without collision!
-        stricter = copy.deepcopy(sample)
-        stricter["rule_id"] = "specialized.domain.override"
+        # 2. Stricter type_constraint overrides generic construct ONLY when type constraint matches (never across unrelated types!)
+        inj_rule = next(r for r in reg.active_rules if r["match"]["head"] == "Function.Injective")
+        stricter = copy.deepcopy(inj_rule)
+        stricter["rule_id"] = "specialized.nat.injective"
         stricter["match"]["type_constraints"] = ["Nat -> Nat"]
+        stricter["renderings"]["mathematical"] = "{f} is a Nat-to-Nat injection"
         reg_with_override = RuleRegistry([*reg.active_rules, stricter])
         self.assertEqual(len(reg_with_override.active_rules), len(reg.active_rules) + 1)
+
+        # Fail-closed without type context: constrained rule must NOT match a bare node without IR type context
+        bare_inj_node = {"id": "n_test", "kind": "application", "head_symbol": "Function.Injective", "children": ["n_f"]}
+        matched_bare = reg_with_override.match_rule(bare_inj_node)
+        self.assertIsNotNone(matched_bare)
+        self.assertNotEqual(matched_bare["rule_id"], "specialized.nat.injective")
+
+        # Missing Adversary review in approved rule fails static lint_rule
+        no_adv = copy.deepcopy(sample)
+        no_adv["rule_id"] = "missing.adversary.review"
+        no_adv["review"] = ["Formalist", "Grammarian", "Verifier", "Steward"]
+        with self.assertRaises(RuleLintError):
+            RuleRegistry([no_adv])
 
         # 3. Deprecated rule without replacement_rule_id fails lint
         bad_dep = copy.deepcopy(sample)

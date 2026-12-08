@@ -85,11 +85,12 @@ class GlossWP11SecurityAndHardeningTest(unittest.TestCase):
             enforce_trace_limits({"steps": [{}] * 15}, limits={"max_trace_steps": 5})
         self.assertEqual(ctx_trace.exception.code, "E914_EXCESSIVE_TRACE_STEPS")
 
-        # 9. ReDoS nested quantifier regex rejection
+        # 9. ReDoS nested quantifier and overlapping alternation regex rejection
         self.assertIsNotNone(validate_safe_regex(r"^[A-Za-z0-9_]+$"))
-        with self.assertRaises(SandboxError) as ctx_regex:
-            validate_safe_regex(r"(a+)+$")
-        self.assertEqual(ctx_regex.exception.code, "E915_UNSAFE_REGEX")
+        for unsafe_pat in (r"(a+)+$", r"((a)+)+$", r"((?:a)+)+$", r"(a|a)+$", r"(a|ab)+$"):
+            with self.assertRaises(SandboxError, msg=f"Failed to reject unsafe ReDoS pattern {unsafe_pat!r}") as ctx_regex:
+                validate_safe_regex(unsafe_pat)
+            self.assertEqual(ctx_regex.exception.code, "E915_UNSAFE_REGEX")
 
         # 10. Path traversal rejection
         with tempfile.TemporaryDirectory() as tmp:
@@ -130,7 +131,38 @@ class GlossWP11SecurityAndHardeningTest(unittest.TestCase):
         self.assertEqual(res["trust_tier"], "untrusted_sandbox")
         self.assertTrue(res["network_disabled"])
         self.assertTrue(res["readonly_source"])
-        self.assertTrue(res["security_audit"]["docstring_audit"]["prompt_injection_detected"])
+        # Untrusted metaprogramming / IO directives (#eval, run_cmd) blocked fail-closed before elaboration
+        with self.assertRaises(SandboxError) as ctx_meta:
+            run_sandboxed_lean_extract("#eval IO.println \"pwn\"\ntheorem t : True := trivial\n", "t")
+        self.assertEqual(ctx_meta.exception.code, "E919_UNTRUSTED_METAPROGRAM_BLOCKED")
+
+        # Production CLI & JSON API enforce security limits and path traversal rejection
+        from gloss.api import handle_api_request
+        from gloss.cli import run_cli
+        import io
+
+        manifest = ROOT / "examples/manifests/wp2_505_fixture_declarations.txt"
+        sample_ir = extract_batch_cached("Gloss.SeedFixtures,Gloss.WP2Fixtures", manifest, commit="cached")[0]
+        api_limit_rej = handle_api_request(
+            {"schema_version": "1.0.0", "operation": "renderIR", "params": {"ir": sample_ir}},
+            limits={"max_ir_nodes": 1},
+        )
+        self.assertFalse(api_limit_rej["ok"])
+        self.assertEqual(api_limit_rej["error"]["code"], "E911_EXCESSIVE_NODES")
+
+        api_path_rej = handle_api_request(
+            {
+                "schema_version": "1.0.0",
+                "operation": "extractDeclaration",
+                "params": {"file": "../../outside_escape.lean", "declaration": "foo"},
+            }
+        )
+        self.assertFalse(api_path_rej["ok"])
+        self.assertEqual(api_path_rej["error"]["code"], "E916_PATH_TRAVERSAL")
+        self.assertEqual(
+            run_cli(["render", "--input", "../../escape.ir.json"], stdout=io.StringIO(), stderr=io.StringIO()),
+            2,
+        )
 
     def test_p95_rendering_latency_below_100ms_sbom_and_forward_compat_rehearsal(self) -> None:
         manifest = ROOT / "examples/manifests/wp2_505_fixture_declarations.txt"
@@ -148,14 +180,18 @@ class GlossWP11SecurityAndHardeningTest(unittest.TestCase):
         self.assertIn("leanprover/lean4", comp_names)
         self.assertIn("lake/mathlib", comp_names)
         self.assertIn("pypi/jsonschema", comp_names)
-        (ROOT / "docs/SBOM.cdx.json").write_bytes(canonical_dumps(sbom, pretty=True).encode("utf-8"))
+        # Write generated rehearsal outputs to temporary directory so running unittest never mutates tracked repo files
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            (tdir / "SBOM.cdx.json").write_bytes(canonical_dumps(sbom, pretty=True).encode("utf-8"))
+            rehearsal = run_toolchain_compatibility_rehearsal("leanprover/lean4:v4.33.0")
+            self.assertIn("v4.32.0", (ROOT / "scaffold/lean-toolchain").read_text(encoding="utf-8"))
+            compat_md = render_compatibility_report_md(rehearsal, latency)
+            (tdir / "COMPATIBILITY_REPORT.md").write_bytes(compat_md.encode("utf-8"))
+            self.assertIn("v4.32.0", compat_md)
 
-        rehearsal = run_toolchain_compatibility_rehearsal("leanprover/lean4:v4.33.0")
-        # Confirm stable toolchain pin was NEVER mutated
-        self.assertIn("v4.32.0", (ROOT / "scaffold/lean-toolchain").read_text(encoding="utf-8"))
-        compat_md = render_compatibility_report_md(rehearsal, latency)
-        (ROOT / "docs/COMPATIBILITY_REPORT.md").write_bytes(compat_md.encode("utf-8"))
-        self.assertIn("v4.32.0", compat_md)
+        self.assertTrue((ROOT / "docs/SBOM.cdx.json").exists())
+        self.assertTrue((ROOT / "docs/COMPATIBILITY_REPORT.md").exists())
 
 
 if __name__ == "__main__":

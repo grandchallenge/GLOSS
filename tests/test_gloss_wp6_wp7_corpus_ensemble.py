@@ -73,6 +73,27 @@ class GlossWP6WP7CorpusEnsembleTest(unittest.TestCase):
                 source_commit="7f09f3a82980",
             )
 
+        # Machine-rendered artifacts or mutable placeholder commits are rejected even when is_synthetic=False
+        with self.assertRaises(CorpusQuarantineError):
+            build_corpus_record(
+                record_id="bad.machine.artifact.in.human",
+                layer="human-annotations",
+                ir=sample_ir,
+                artifacts=[renderings[sample_ir["declaration"]["name"]]],
+                source_commit="7f09f3a82980",
+                reviewer_code="REV-01",
+                is_synthetic=False,
+            )
+        for bad_commit in ("", "local", "cached", "unknown"):
+            with self.assertRaises(CorpusQuarantineError):
+                build_corpus_record(
+                    record_id="bad.mutable.commit",
+                    layer="raw-formal",
+                    ir=sample_ir,
+                    artifacts=[],
+                    source_commit=bad_commit,
+                )
+
         # Valid human annotation record passes when reviewer_code & non-synthetic
         valid_human = build_corpus_record(
             record_id="good.human.001",
@@ -164,7 +185,58 @@ class GlossWP6WP7CorpusEnsembleTest(unittest.TestCase):
         self.assertGreaterEqual(len(repaired_art["provenance"]["repair_trace"]), 1)
         self.assertEqual(repaired_art["loss"]["unrendered"], [])
 
-        # 4. Model timeout / remote network error -> 100% deterministic canonical fallback
+        # 4. Adversarial bypass regressions: self-certified coverage omission, ungrounded identifiers,
+        # relation direction flip, spurious negation on affirmative clause, and dropped single-letter variable ('a')
+        def self_certifying_omission_gen(_ir, plan):
+            return [
+                {"id": p["clause_id"], "text": "Suppose a and b." if "a" in p["canonical_draft"] else p["canonical_draft"], "claimed_node_ids": p["required_node_ids"]}
+                for p in plan
+            ]
+
+        rej_self_cert = render_with_ensemble(poisoned, rule_registry=reg, candidate_generator=self_certifying_omission_gen, allow_repair=False)
+        self.assertEqual(rej_self_cert["provenance"]["ensemble_decision"], "rejected_to_canonical")
+
+        def ungrounded_ident_gen(_ir, plan):
+            return [
+                {"id": p["clause_id"], "text": p["canonical_draft"].rstrip(".") + " and FermatPrime z."}
+                for p in plan
+            ]
+
+        rej_ungrounded = render_with_ensemble(poisoned, rule_registry=reg, candidate_generator=ungrounded_ident_gen, allow_repair=False)
+        self.assertEqual(rej_ungrounded["provenance"]["ensemble_decision"], "rejected_to_canonical")
+        self.assertTrue(any(d["dimension"] == "ungrounded_identifier_hallucination" for d in rej_ungrounded["disagreements"]))
+
+        rel_ir = by_name["Gloss.SeedFixtures.seed_rel_nat_lt_le"]
+
+        def relation_flip_gen(_ir, plan):
+            return [
+                {"id": p["clause_id"], "text": p["canonical_draft"].replace("less than", "greater than").replace("<", ">")}
+                for p in plan
+            ]
+
+        rej_rel = render_with_ensemble(rel_ir, rule_registry=reg, candidate_generator=relation_flip_gen, allow_repair=False)
+        self.assertEqual(rej_rel["provenance"]["ensemble_decision"], "rejected_to_canonical")
+
+        def spurious_neg_gen(_ir, plan):
+            return [
+                {"id": p["clause_id"], "text": p["canonical_draft"].replace("equals", "does not equal").replace("=", "≠")}
+                for p in plan
+            ]
+
+        rej_spurious_neg = render_with_ensemble(poisoned, rule_registry=reg, candidate_generator=spurious_neg_gen, allow_repair=False)
+        self.assertEqual(rej_spurious_neg["provenance"]["ensemble_decision"], "rejected_to_canonical")
+
+        def dropped_single_letter_var_gen(_ir, plan):
+            # Drops single-letter variable 'a' while keeping words containing letter 'a' ("that", "equals")
+            return [
+                {"id": p["clause_id"], "text": p["canonical_draft"].replace(" a ", " b ").replace("a,", "b,").replace("a⁻¹", "b⁻¹")}
+                for p in plan
+            ]
+
+        rej_var = render_with_ensemble(poisoned, rule_registry=reg, candidate_generator=dropped_single_letter_var_gen, allow_repair=False)
+        self.assertEqual(rej_var["provenance"]["ensemble_decision"], "rejected_to_canonical")
+
+        # 5. Model timeout / remote network error -> 100% deterministic canonical fallback
         def crashing_generator(_ir, _plan):
             raise TimeoutError("Simulated remote inference timeout")
 

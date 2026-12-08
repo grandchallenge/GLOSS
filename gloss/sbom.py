@@ -197,7 +197,7 @@ def run_toolchain_compatibility_rehearsal(
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=30.0,
+            timeout=90.0,
             check=False,
         )
         elab_proc = subprocess.run(
@@ -205,7 +205,7 @@ def run_toolchain_compatibility_rehearsal(
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=60.0,
+            timeout=180.0,
             check=False,
         )
 

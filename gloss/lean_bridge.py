@@ -46,7 +46,7 @@ def _get_cached_lake_env() -> dict[str, str] | None:
             capture_output=True,
             text=True,
             encoding="utf-8",
-            timeout=30.0,
+            timeout=180.0,
             check=False,
         )
         if proc.returncode == 0 and proc.stdout.strip():
