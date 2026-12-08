@@ -1,0 +1,236 @@
+{
+  "bomFormat": "CycloneDX",
+  "components": [
+    {
+      "bom-ref": "pkg:generic/leanprover/lean4@v4.32.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "leanprover/lean4",
+      "purl": "pkg:github/leanprover/lean4@v4.32.0",
+      "type": "framework",
+      "version": "leanprover/lean4:v4.32.0"
+    },
+    {
+      "bom-ref": "pkg:lake/Cli@88679d088c9720c27ebdf2ba4dafe17341747f94",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover/lean4-cli"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/Cli",
+      "type": "library",
+      "version": "88679d088c9720c27ebdf2ba4dafe17341747f94"
+    },
+    {
+      "bom-ref": "pkg:lake/LeanSearchClient@c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/LeanSearchClient"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/LeanSearchClient",
+      "type": "library",
+      "version": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843"
+    },
+    {
+      "bom-ref": "pkg:lake/Qq@38d591e778f100aec9762bb582f9c7f55f50e9dc",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/quote4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/Qq",
+      "type": "library",
+      "version": "38d591e778f100aec9762bb582f9c7f55f50e9dc"
+    },
+    {
+      "bom-ref": "pkg:lake/aesop@a7dbf0c63b694e47f425f3dcddbc0e178bb432d3",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/aesop"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/aesop",
+      "type": "library",
+      "version": "a7dbf0c63b694e47f425f3dcddbc0e178bb432d3"
+    },
+    {
+      "bom-ref": "pkg:lake/batteries@023ce7d62a0531e22a5331e20b587817a80d49ff",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/batteries"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/batteries",
+      "type": "library",
+      "version": "023ce7d62a0531e22a5331e20b587817a80d49ff"
+    },
+    {
+      "bom-ref": "pkg:lake/importGraph@7e9612bf0b9ee66db3cb5b9988a35afc706f5a12",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/import-graph"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/importGraph",
+      "type": "library",
+      "version": "7e9612bf0b9ee66db3cb5b9988a35afc706f5a12"
+    },
+    {
+      "bom-ref": "pkg:lake/mathlib@81a5d257c8e410db227a6665ed08f64fea08e997",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/mathlib4.git"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/mathlib",
+      "type": "library",
+      "version": "81a5d257c8e410db227a6665ed08f64fea08e997"
+    },
+    {
+      "bom-ref": "pkg:lake/plausible@e12c1910fe855cbfc38803cd4e55543906d5fa62",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/plausible"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/plausible",
+      "type": "library",
+      "version": "e12c1910fe855cbfc38803cd4e55543906d5fa62"
+    },
+    {
+      "bom-ref": "pkg:lake/proofwidgets@6e311e2a844da9b2cc3971187df2fe0066947b93",
+      "externalReferences": [
+        {
+          "type": "vcs",
+          "url": "https://github.com/leanprover-community/ProofWidgets4"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "lake/proofwidgets",
+      "type": "library",
+      "version": "6e311e2a844da9b2cc3971187df2fe0066947b93"
+    },
+    {
+      "bom-ref": "pkg:pypi/jsonschema@4.26.0",
+      "name": "pypi/jsonschema",
+      "purl": "pkg:pypi/jsonschema@4.26.0",
+      "type": "library",
+      "version": "4.26.0"
+    },
+    {
+      "bom-ref": "pkg:pypi/pyyaml@6.0.4",
+      "name": "pypi/PyYAML",
+      "purl": "pkg:pypi/pyyaml@6.0.4",
+      "type": "library",
+      "version": "6.0.4"
+    }
+  ],
+  "metadata": {
+    "component": {
+      "bom-ref": "pkg:github/grandchallenge/gloss@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "name": "grandchallenge/GLOSS",
+      "type": "application",
+      "version": "1.0.0"
+    },
+    "properties": [
+      {
+        "name": "gloss.schema_version",
+        "value": "1.0.0"
+      },
+      {
+        "name": "gloss.supported_lean_version",
+        "value": "v4.32.0"
+      },
+      {
+        "name": "gloss.supported_mathlib_version",
+        "value": "v4.32.0"
+      }
+    ]
+  },
+  "serialNumber": "urn:uuid:00000000-0000-4000-8000-9b28f8192619",
+  "specVersion": "1.5",
+  "version": 1
+}

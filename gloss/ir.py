@@ -27,6 +27,13 @@ class SemanticIRInvariantError(ValueError):
     """Raised when a SemanticIR graph violates structural, binder-DAG, or metavariable invariants."""
 
 
+def parse_semver(ver: str) -> tuple[int, int, int]:
+    parts = str(ver).split(".")
+    if len(parts) != 3 or not all(p.isdigit() for p in parts):
+        raise ValueError(f"Malformed semantic version: {ver!r}")
+    return int(parts[0]), int(parts[1]), int(parts[2])
+
+
 def migrate_semantic_ir(payload: dict[str, Any], target_version: str = "1.0.0") -> dict[str, Any]:
     """Migrate compatible 1.x SemanticIR payloads to `target_version`; reject unknown major versions."""
     ver = str(payload.get("schema_version", ""))

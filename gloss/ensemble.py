@@ -351,3 +351,34 @@ def render_with_ensemble(
     }
     assert_valid(artifact, "rendering", "render_with_ensemble")
     return artifact
+
+
+def validate_candidate_rendering(ir: dict[str, Any], rendering: dict[str, Any]) -> dict[str, Any]:
+    """Validate an arbitrary `RenderingArtifact` against `ir` for node alignment, explanatory isolation, and critical coverage."""
+    reasons: list[str] = []
+    node_map = {n["id"]: n for n in ir.get("nodes") or []}
+    formal_covered: set[str] = set()
+
+    for cl in rendering.get("clauses") or []:
+        nids = cl.get("node_ids") or []
+        for nid in nids:
+            if nid not in node_map:
+                reasons.append(f"Unknown node_id {nid!r} in clause {cl.get('id')!r}.")
+        if cl.get("kind") != "formal" and nids:
+            reasons.append(f"Non-formal clause {cl.get('id')!r} illegally claims formal node_ids {nids}.")
+        if cl.get("kind") == "formal":
+            formal_covered.update(nids)
+
+    loss = rendering.get("loss") or {}
+    comp_ids = {e["node_id"] for e in (loss.get("compressed") or [])}
+    elid_ids = {e["node_id"] for e in (loss.get("elided") or [])}
+    unrend_ids = {e["node_id"] for e in (loss.get("unrendered") or [])}
+    accounted = formal_covered | set(loss.get("covered") or []) | comp_ids | elid_ids | unrend_ids
+
+    for n in ir.get("nodes") or []:
+        if n.get("importance") == "critical" and n["id"] not in accounted:
+            reasons.append(f"Unaccounted critical node {n['id']!r} ({n.get('kind')}).")
+        if n.get("importance") == "critical" and n["id"] in unrend_ids and rendering.get("faithfulness_status") != "partial":
+            reasons.append(f"Critical node {n['id']!r} is unrendered without partial faithfulness_status.")
+
+    return {"passed": len(reasons) == 0, "reasons": reasons}
