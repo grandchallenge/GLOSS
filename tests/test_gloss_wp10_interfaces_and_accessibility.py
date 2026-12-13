@@ -110,7 +110,9 @@ class GlossWP10InterfacesAndAccessibilityTest(unittest.TestCase):
                 stderr=err_r1,
             )
             self.assertEqual(code_r1, EXIT_SUCCESS)
-            self.assertIn("<speak>", out_r1.getvalue())
+            self.assertIn('xmlns="http://www.w3.org/2001/10/synthesis"', out_r1.getvalue())
+            self.assertIn('<say-as interpret-as="characters">', out_r1.getvalue())
+            self.assertIn('<emphasis level="moderate">', out_r1.getvalue())
             metrics_raw = metrics_path.read_text(encoding="utf-8")
             # Telemetry must exclude generated English prose (`docs/10` §Logs and metrics)
             self.assertNotIn("equipped with a group structure", metrics_raw)
@@ -306,6 +308,8 @@ class GlossWP10InterfacesAndAccessibilityTest(unittest.TestCase):
             '[ELIDED]',
             '[UNRENDERED - PARTIAL]',
             'Copy SSML',
+            'read-aloud-btn',
+            'speechSynthesis',
             'Non-Authoritative Interpretation',
         ):
             self.assertIn(required_marker, html)

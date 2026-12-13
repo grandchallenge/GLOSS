@@ -129,13 +129,60 @@ def verbalize_identifier(
     return " ".join(out.split())
 
 
+SSML_ROOT_OPEN = '<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">'
+
+# Single-letter math variables (b-z, B-Z) always get <say-as interpret-as="characters">;
+# 'a'/'A'/'I' get <say-as> when they appear in mathematical identifier positions (not English articles).
+_MATH_SINGLE_LETTER_RE = re.compile(r"(?<![A-Za-z0-9_>/])([b-zB-HJ-Z])(?![A-Za-z0-9_=<])")
+_MATH_A_CONTEXT_RE = re.compile(
+    r"(\b(?:Let|and|equals|of|from|to|by|plus|minus|times|divides|lowercase|capital)\s+)(a|A)(?=(?:\s+(?:and|be|equals|plus|minus|times|multiplied|divided|belongs|is|to|from|of)\b|[.,;:]))"
+)
+_LOGICAL_EMPHASIS_RE = re.compile(
+    r"\b(it is not the case that|if and only if|there exists|for every|Assume that|Then)\b"
+)
+
+
+def _format_clause_ssml(txt: str, *, verbosity: str) -> str:
+    """Enhance an escaped spoken clause with W3C SSML mathematical prosody:
+    - `<say-as interpret-as="characters">` for single-letter mathematical variables
+    - `<emphasis level="moderate">` for quantifiers, polarity, and discourse connectives
+    - micro-pauses after quantifier scope commas
+    """
+    escaped = html.escape(txt)
+    # 1. Disambiguate contextual math 'a'/'A' before general single-letter variables
+    escaped = _MATH_A_CONTEXT_RE.sub(r'\1<say-as interpret-as="characters">\2</say-as>', escaped)
+    # 2. Wrap non-article single-letter variables (b-z, B-H, J-Z) outside XML tags
+    parts = re.split(r"(<[^>]+>)", escaped)
+    for i in range(0, len(parts), 2):
+        parts[i] = _MATH_SINGLE_LETTER_RE.sub(r'<say-as interpret-as="characters">\1</say-as>', parts[i])
+        parts[i] = _LOGICAL_EMPHASIS_RE.sub(r'<emphasis level="moderate">\1</emphasis>', parts[i])
+        parts[i] = parts[i].replace("such that,", 'such that,<break time="150ms"/>')
+    body = "".join(parts)
+    if verbosity in {"expanded", "debug"}:
+        return f'<s><prosody rate="95%">{body}</prosody></s>'
+    return f"<s>{body}</s>"
+
+
+def _clause_pause_ms(txt: str, *, verbosity: str) -> str:
+    scale = 0.75 if verbosity == "compact" else (1.25 if verbosity in {"expanded", "debug"} else 1.0)
+    if txt.startswith("Let "):
+        base = 200
+    elif txt.startswith("Assume "):
+        base = 280
+    elif txt.startswith("Then "):
+        base = 360
+    else:
+        base = 300
+    return f"{int(round(base * scale))}ms"
+
+
 def build_speech_record(
     clauses: list[dict[str, Any]],
     *,
     verbosity: str = "standard",
     faithfulness_status: str = "exact_structural",
 ) -> dict[str, Any]:
-    """Construct a structured speech record with tokens, pause boundaries, scope markers, and W3C SSML."""
+    """Construct a structured speech record with tokens, pause boundaries, scope markers, and W3C SSML 1.0."""
     if verbosity not in VALID_VERBOSITIES:
         raise ValueError(f"Unsupported speech verbosity {verbosity!r}")
 
@@ -143,13 +190,13 @@ def build_speech_record(
     tokens: list[str] = []
     pause_boundaries: list[int] = []
     scope_markers: list[dict[str, Any]] = []
-    ssml_parts: list[str] = ["<speak>"]
+    ssml_parts: list[str] = [SSML_ROOT_OPEN]
 
     if verbosity in {"expanded", "debug"}:
         announcement = f"Mode spoken. Faithfulness status {faithfulness_status.replace('_', ' ')}."
-        ssml_parts.append(f"<s>{html.escape(announcement)}</s><break time=\"300ms\"/>")
+        ssml_parts.append(f'<s><prosody rate="95%">{html.escape(announcement)}</prosody></s><break time="350ms"/>')
 
-    for idx, cl in enumerate(clauses):
+    for cl in clauses:
         txt = cl["text"].strip()
         if verbosity == "debug" and cl.get("node_ids"):
             txt = f"Clause {cl['id']} covering {len(cl['node_ids'])} nodes: {txt}"
@@ -167,8 +214,8 @@ def build_speech_record(
                     "node_ids": list(cl.get("node_ids") or []),
                 }
             )
-        pause_ms = "200ms" if verbosity == "compact" else ("400ms" if verbosity in {"expanded", "debug"} else "300ms")
-        ssml_parts.append(f"<s>{html.escape(txt)}</s><break time=\"{pause_ms}\"/>")
+        pause_ms = _clause_pause_ms(txt, verbosity=verbosity)
+        ssml_parts.append(f'{_format_clause_ssml(txt, verbosity=verbosity)}<break time="{pause_ms}"/>')
 
     ssml_parts.append("</speak>")
     return {

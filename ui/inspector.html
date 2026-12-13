@@ -132,6 +132,15 @@
       <button type="button" id="copy-text-btn" aria-label="Copy rendered English text to clipboard">Copy Text</button>
       <button type="button" id="copy-json-btn" aria-label="Copy RenderingArtifact JSON to clipboard">Copy JSON</button>
       <button type="button" id="copy-ssml-btn" aria-label="Copy W3C SSML speech markup to clipboard">Copy SSML</button>
+
+      <button type="button" id="read-aloud-btn" aria-label="Read aloud rendered clauses with synchronized highlighting">Read Aloud</button>
+      <button type="button" id="stop-speech-btn" aria-label="Stop speech playback">Stop Audio</button>
+      <label for="voice-select"><strong>Voice:</strong></label>
+      <select id="voice-select" aria-label="Select text-to-speech voice">
+        <option value="">System Default Voice</option>
+      </select>
+      <label for="rate-slider"><strong>Rate:</strong> <span id="rate-val">0.95x</span></label>
+      <input type="range" id="rate-slider" min="0.7" max="1.4" step="0.05" value="0.95" aria-label="Speech playback rate" />
     </div>
   </header>
 
@@ -386,11 +395,74 @@
     }
 
     document.getElementById("mode-select").addEventListener("change", (e) => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       activeMode = e.target.value;
       selectedClauseIdx = 0;
       renderInspector();
       const d = DEFAULT_BUNDLE.modes[activeMode];
       announce(`Switched mode to ${activeMode}. Faithfulness status is ${d.faithfulness_status}.`);
+    });
+
+    function populateVoices() {
+      if (!window.speechSynthesis) return;
+      const sel = document.getElementById("voice-select");
+      const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+      if (!voices.length) return;
+      const prev = sel.value;
+      sel.textContent = "";
+      voices.sort((a, b) => {
+        const score = (v) => (/natural|neural|aria|jenny|guy|google/i.test(v.name) ? 0 : 1);
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+      if (prev && voices.some((v) => v.name === prev)) sel.value = prev;
+    }
+
+    if (window.speechSynthesis) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById("rate-slider").addEventListener("input", (e) => {
+      document.getElementById("rate-val").textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+
+    document.getElementById("read-aloud-btn").addEventListener("click", () => {
+      if (!window.speechSynthesis) {
+        announce("Browser speech synthesis is unavailable; copy W3C SSML or run gloss speak for offline neural audio.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const data = DEFAULT_BUNDLE.modes[activeMode];
+      const chosenName = document.getElementById("voice-select").value;
+      const voice = window.speechSynthesis.getVoices().find((v) => v.name === chosenName) || null;
+      const rate = Number(document.getElementById("rate-slider").value) || 0.95;
+
+      function speakClause(idx) {
+        if (idx >= data.clauses.length) {
+          announce("Finished reading all clauses.");
+          return;
+        }
+        selectedClauseIdx = idx;
+        renderInspector();
+        const utt = new SpeechSynthesisUtterance(data.clauses[idx].text);
+        if (voice) utt.voice = voice;
+        utt.rate = rate;
+        utt.onend = () => setTimeout(() => speakClause(idx + 1), 220);
+        window.speechSynthesis.speak(utt);
+      }
+      announce(`Reading ${data.clauses.length} clauses aloud in ${activeMode} mode.`);
+      speakClause(0);
+    });
+
+    document.getElementById("stop-speech-btn").addEventListener("click", () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      announce("Stopped speech playback.");
     });
 
     document.getElementById("copy-text-btn").addEventListener("click", () => {

@@ -121,6 +121,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_ev.add_argument("--manifest-json", type=Path, required=True)
     p_ev.add_argument("--report-output", type=Path, default=None)
 
+    p_spk = sub.add_parser("speak", help="Synthesize offline WAV audio from a SemanticIR via local Piper neural TTS or SAPI SSML")
+    p_spk.add_argument("--input", type=Path, required=True)
+    p_spk.add_argument("--verbosity", default=None)
+    p_spk.add_argument("--engine", choices=["auto", "piper", "sapi"], default="auto")
+    p_spk.add_argument("--voice-model", type=Path, default=None)
+    p_spk.add_argument("--output", type=Path, required=True)
+
     return p
 
 
@@ -481,6 +488,29 @@ def run_cli(
                 return EXIT_SCHEMA_FAILURE
             report_md = generate_report_from_manifest(man)
             _emit_output(report_md, ns.report_output, out_stream, allowed_roots)
+
+        elif cmd == "speak":
+            from gloss.audio import synthesize_audio
+
+            try:
+                ir = _load_json_checked(ns.input, max_bytes=max_bytes, allowed_roots=allowed_roots)
+                safe_wav = enforce_path_within(ns.output, allowed_roots)
+                safe_voice = enforce_path_within(ns.voice_model, allowed_roots) if ns.voice_model else None
+            except SandboxError as exc:
+                print(str(exc), file=err_stream)
+                return EXIT_INVALID_CONFIG if exc.code == "E916_PATH_TRAVERSAL" else EXIT_SCHEMA_FAILURE
+            except ValueError as exc:
+                print(f"E400_MALFORMED_JSON: {exc}", file=err_stream)
+                return EXIT_SCHEMA_FAILURE
+
+            ir_err_code = _check_ir_full(ir, eff_limits, err_stream)
+            if ir_err_code is not None:
+                return ir_err_code
+
+            reg = RuleRegistry.load_directory()
+            art = render_ir(ir, mode="spoken", speech_verbosity=cfg["speech_verbosity"], rule_registry=reg)
+            meta = synthesize_audio(art, safe_wav, engine=ns.engine, voice_model=safe_voice)
+            print(canonical_dumps(meta, pretty=True).strip(), file=out_stream)
 
         if ns.metrics_output is not None:
             safe_metrics = enforce_path_within(ns.metrics_output, allowed_roots)

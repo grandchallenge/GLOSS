@@ -31,7 +31,8 @@ class GlossWP3CanonicalRendererTest(unittest.TestCase):
             self.assertEqual(validate_instance(art_can, "rendering"), [])
             self.assertEqual(validate_instance(art_spk, "rendering"), [])
             self.assertIsNotNone(art_spk["speech"])
-            self.assertTrue(art_spk["speech"]["ssml"].startswith("<speak>"))
+            self.assertTrue(art_spk["speech"]["ssml"].startswith('<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis"'))
+            self.assertTrue(art_spk["speech"]["ssml"].endswith("</speak>"))
 
             # Determinism check
             self.assertEqual(canonical_dumps(art_can), canonical_dumps(render_ir(ir, mode="canonical")))

@@ -48,7 +48,7 @@ def spoken (ir : Gloss.SemanticIR) (verbosity : String := "standard") : Renderin
     plainText := base.text
     tokens := toks
     pauseBoundaries := pauses
-    ssml := s!"<speak>{ssmlInner}</speak>"
+    ssml := s!"<speak version=\"1.0\" xmlns=\"http://www.w3.org/2001/10/synthesis\" xml:lang=\"en-US\">{ssmlInner}</speak>"
   }
   let enriched := { base with speechJson := some (speechRecordToJson sr) }
   (enriched, sr)
