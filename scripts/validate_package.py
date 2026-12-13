@@ -185,11 +185,29 @@ if errors:
     raise SystemExit(1)
 
 # 7. Execute registered unit test suites (including GCL-CIR-001 routing guard)
-subprocess.run(
-    [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"],
-    cwd=ROOT,
-    check=True,
-)
+contracts_only = "--contracts-only" in sys.argv[1:]
+if contracts_only:
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "unittest",
+            "tests/test_gcl_component_routing.py",
+            "tests/test_gloss_wp0_foundations.py",
+            "tests.test_gloss_wp12_release_and_cleanroom.GlossWP12ReleaseAndCleanroomTest.test_cross_package_version_and_pin_consistency",
+            "tests.test_gloss_wp12_release_and_cleanroom.GlossWP12ReleaseAndCleanroomTest.test_all_13_work_packages_complete_and_staffing_reviews_compliant",
+            "tests.test_gloss_wp12_release_and_cleanroom.GlossWP12ReleaseAndCleanroomTest.test_release_checklist_reports_and_manifest_sha256_integrity",
+            "-v",
+        ],
+        cwd=ROOT,
+        check=True,
+    )
+else:
+    subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "tests", "-p", "test_*.py", "-v"],
+        cwd=ROOT,
+        check=True,
+    )
 print("PACKAGE VALIDATION PASSED")
 print(
     f"Validated {len(schema_files)} schemas, {len(fixture_files)} fixtures, "

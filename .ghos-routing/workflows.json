@@ -59,6 +59,17 @@
       ],
       "topology": "PERSISTENT_CONTROLLER_REQUIRED",
       "controller_id": "GITHUB_ACTIONS"
+    },
+    {
+      "path": ".github/workflows/pages.yml",
+      "observed_features": [
+        "EXTERNAL_WAIT",
+        "OPAQUE_EXECUTION",
+        "SECRET_CREDENTIAL",
+        "WRITE_CAPABLE"
+      ],
+      "topology": "PERSISTENT_CONTROLLER_REQUIRED",
+      "controller_id": "GITHUB_ACTIONS"
     }
   ],
   "claim_boundaries": {
