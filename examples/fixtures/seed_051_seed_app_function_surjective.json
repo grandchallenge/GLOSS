@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.app.function_surjective",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_app_id_surjective (α : Type) : Function.Surjective (fun x : α => x) := fun y => ⟨y, rfl⟩",
+    "declaration": "Gloss.SeedFixtures.seed_app_id_surjective"
+  },
+  "expectations": {
+    "critical_features": [
+      "application",
+      "lambda"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "change_surjective_to_injective"
+    ]
+  },
+  "tags": [
+    "L2",
+    "seed",
+    "application",
+    "construct"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 51
+  }
+}

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOSS Accessible Semantic &amp; Proof Inspector (v1.0.0)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --focus: #1d4ed8;
+      --highlight-bg: #dbeafe;
+      --warn-bg: #fef3c7;
+      --warn-border: #b45309;
+    }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.25rem;
+      line-height: 1.5;
+    }
+    header, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+    button, select {
+      font: inherit;
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.55rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+    .badge-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    ol.clause-list, ul.loss-list, ol.trace-list {
+      padding-left: 1.25rem;
+    }
+    li.interactive-item {
+      padding: 0.45rem 0.6rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+    }
+    li.interactive-item[aria-selected="true"] {
+      background: var(--highlight-bg);
+      border-color: var(--focus);
+    }
+    pre.lean-source {
+      background: #f1f5f9;
+      padding: 0.75rem;
+      border-radius: 6px;
+      overflow-x: auto;
+    }
+    mark.active-span {
+      background: var(--highlight-bg);
+      border-bottom: 2px solid var(--focus);
+      padding: 0 2px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#clauses-heading" class="sr-only">Skip to aligned English clauses</a>
+
+  <header role="banner">
+    <h1 id="app-title">GLOSS Grounded Semantic Inspector</h1>
+    <p id="trust-banner" role="note">
+      <strong>Trust Boundary [Non-Authoritative Interpretation]:</strong>
+      Lean 4 kernel elaboration is formal authority. Rendered English and proof narrations are grounded interpretations with explicit node-level loss accounting.
+    </p>
+    <div id="sr-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="Rendering controls">
+      <label for="mode-select"><strong>Mode:</strong></label>
+      <select id="mode-select" aria-label="Select GLOSS rendering mode">
+        <option value="canonical">Canonical Controlled English (Offline)</option>
+        <option value="mathematical">Concise Mathematical English</option>
+        <option value="spoken">Spoken / Screen-Reader English</option>
+        <option value="pedagogical">Pedagogical English [Explanatory Tagged]</option>
+        <option value="summary">Loss-Accounted Summary</option>
+      </select>
+
+      <span id="faithfulness-badge" class="badge" role="status" aria-label="Faithfulness status">
+        [STATUS ICON: EXACT] exact_structural (coverage: 100.0%)
+      </span>
+
+      <button type="button" id="copy-text-btn" aria-label="Copy rendered English text to clipboard">Copy Text</button>
+      <button type="button" id="copy-json-btn" aria-label="Copy RenderingArtifact JSON to clipboard">Copy JSON</button>
+      <button type="button" id="copy-ssml-btn" aria-label="Copy W3C SSML speech markup to clipboard">Copy SSML</button>
+
+      <button type="button" id="read-aloud-btn" aria-label="Read aloud rendered clauses with synchronized highlighting">Read Aloud</button>
+      <button type="button" id="stop-speech-btn" aria-label="Stop speech playback">Stop Audio</button>
+      <label for="voice-select"><strong>Voice:</strong></label>
+      <select id="voice-select" aria-label="Select text-to-speech voice">
+        <option value="">System Default Voice</option>
+      </select>
+      <label for="rate-slider"><strong>Rate:</strong> <span id="rate-val">0.95x</span></label>
+      <input type="range" id="rate-slider" min="0.7" max="1.4" step="0.05" value="0.95" aria-label="Speech playback rate" />
+    </div>
+  </header>
+
+  <main class="grid" role="main">
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">1. Authoritative Lean 4 Declaration &amp; Spans</h2>
+      <pre class="lean-source" id="lean-source-view" tabindex="0" aria-label="Lean 4 source code with bidirectional node spans"></pre>
+      <p id="alignment-description" aria-live="polite">
+        Textual alignment: Select any English clause or Lean node (Enter / Space / Arrow keys) to inspect exact aligned node IDs and byte offsets.
+      </p>
+    </section>
+
+    <section aria-labelledby="clauses-heading">
+      <h2 id="clauses-heading">2. Clause-Aligned English Rendering</h2>
+      <ol id="clause-list" class="clause-list" role="listbox" aria-label="Aligned English clauses"></ol>
+    </section>
+  </main>
+
+  <section aria-labelledby="loss-heading">
+    <h2 id="loss-heading">3. Explicit Semantic Loss &amp; Omission Disclosure</h2>
+    <p>Every non-covered IR node is disclosed with non-colour textual status badges (<code>[COMPRESSED]</code>, <code>[ELIDED]</code>, <code>[UNRENDERED - PARTIAL]</code>):</p>
+    <ul id="loss-list" class="loss-list" aria-label="Disclosed compressed, elided, and unrendered semantic nodes"></ul>
+  </section>
+
+  <section aria-labelledby="trace-heading">
+    <h2 id="trace-heading">4. Synchronized Proof-Step Narration (Infoview Sync)</h2>
+    <ol id="trace-list" class="trace-list" aria-label="Synchronized tactic proof transitions"></ol>
+  </section>
+
+  <script>
+    const DEFAULT_BUNDLE = {
+      source: "theorem seed_tc_group_eq_inv (α : Type) [Group α] (a b : α) (h : a * b = 1) : a⁻¹ = b",
+      nodeSpans: {
+        "n_type_alpha": { label: "(α : Type)", bytes: [29, 39] },
+        "n_inst_group": { label: "[Group α]", bytes: [40, 49] },
+        "n_terms_ab": { label: "(a b : α)", bytes: [50, 59] },
+        "n_hyp_mul": { label: "(h : a * b = 1)", bytes: [60, 75] },
+        "n_goal_inv": { label: "a⁻¹ = b", bytes: [78, 85] }
+      },
+      modes: {
+        canonical: {
+          faithfulness_status: "exact_structural",
+          coverage: "100.0%",
+          ssml: "<speak><s>Let alpha be a type equipped with a group structure.</s><s>Let a and b be elements of alpha.</s><s>Assume that the product of a and b equals 1.</s><s>Then the inverse of a equals b.</s></speak>",
+          clauses: [
+            { id: "c_0", kind: "formal", text: "Let alpha be a type equipped with a group structure.", node_ids: ["n_type_alpha", "n_inst_group"] },
+            { id: "c_1", kind: "formal", text: "Let a and b be elements of alpha.", node_ids: ["n_terms_ab"] },
+            { id: "c_2", kind: "formal", text: "Assume that the product of a and b equals 1.", node_ids: ["n_hyp_mul"] },
+            { id: "c_3", kind: "formal", text: "Then the inverse of a equals b.", node_ids: ["n_goal_inv"] }
+          ],
+          loss: {
+            compressed: [],
+            elided: [
+              { node_id: "n_inst_mul_one", bucket: "ELIDED", reason_code: "synthesized_typeclass_instance", reason: "Implicit Group multiplication/identity carrier synthesized by Lean." }
+            ],
+            unrendered: []
+          }
+        },
+        mathematical: {
+          faithfulness_status: "loss_accounted",
+          coverage: "100.0%",
+          ssml: "<speak><s>Let alpha be a group, and let a and b belong to alpha.</s><s>If a times b equals 1, then the inverse of a equals b.</s></speak>",
+          clauses: [
+            { id: "c_0", kind: "formal", text: "Let alpha be a group, and let a, b in alpha.", node_ids: ["n_type_alpha", "n_inst_group", "n_terms_ab"] },
+            { id: "c_1", kind: "formal", text: "Assume that a * b = 1. Then a^-1 = b.", node_ids: ["n_hyp_mul", "n_goal_inv"] }
+          ],
+          loss: {
+            compressed: [
+              { node_id: "n_inst_group", bucket: "COMPRESSED", reason_code: "governed_rule_compression", reason: "Compressed carrier + [Group alpha] via governed rule algebra.group.inv_eq." }
+            ],
+            elided: [],
+            unrendered: []
+          }
+        },
+        spoken: {
+          faithfulness_status: "exact_structural",
+          coverage: "100.0%",
+          ssml: "<speak><s>Let alpha be a type equipped with a group structure.</s><break time='250ms'/><s>Let lowercase a and lowercase b be elements of alpha.</s><break time='250ms'/><s>Assume that lowercase a group-multiplied by lowercase b equals one.</s><break time='300ms'/><s>Then the multiplicative inverse of lowercase a equals lowercase b.</s></speak>",
+          clauses: [
+            { id: "c_0", kind: "formal", text: "Let alpha be a type equipped with a group structure.", node_ids: ["n_type_alpha", "n_inst_group"] },
+            { id: "c_1", kind: "formal", text: "Let lowercase a and lowercase b be elements of alpha.", node_ids: ["n_terms_ab"] },
+            { id: "c_2", kind: "formal", text: "Assume that lowercase a group-multiplied by lowercase b equals one.", node_ids: ["n_hyp_mul"] },
+            { id: "c_3", kind: "formal", text: "Then the multiplicative inverse of lowercase a equals lowercase b.", node_ids: ["n_goal_inv"] }
+          ],
+          loss: { compressed: [], elided: [], unrendered: [] }
+        },
+        pedagogical: {
+          faithfulness_status: "exact_structural",
+          coverage: "100.0%",
+          ssml: "<speak><s>Let alpha be a type equipped with a group structure.</s></speak>",
+          clauses: [
+            { id: "c_0", kind: "formal", text: "Let alpha be a type equipped with a group structure.", node_ids: ["n_type_alpha", "n_inst_group"] },
+            { id: "c_1", kind: "formal", text: "Let a and b be elements of alpha.", node_ids: ["n_terms_ab"] },
+            { id: "c_2", kind: "formal", text: "Assume that the product of a and b equals 1.", node_ids: ["n_hyp_mul"] },
+            { id: "c_3", kind: "formal", text: "Then the inverse of a equals b.", node_ids: ["n_goal_inv"] },
+            { id: "c_4", kind: "explanatory", text: "[Explanatory Note — Zero Formal Coverage Credit] Uniqueness of group inverses characterizes a^-1 whenever a * b = 1.", node_ids: [] }
+          ],
+          loss: { compressed: [], elided: [], unrendered: [] }
+        },
+        summary: {
+          faithfulness_status: "loss_accounted",
+          coverage: "75.0%",
+          ssml: "<speak><s>Summary: Group right-inverse uniqueness on alpha.</s></speak>",
+          clauses: [
+            { id: "c_0", kind: "formal", text: "Summary [Loss-Accounted]: Right-inverse characterization a^-1 = b from a * b = 1 in Group alpha.", node_ids: ["n_inst_group", "n_goal_inv"] }
+          ],
+          loss: {
+            compressed: [
+              { node_id: "n_hyp_mul", bucket: "COMPRESSED", reason_code: "summary_abstraction", reason: "Summarized hypothesis structure." }
+            ],
+            elided: [],
+            unrendered: []
+          }
+        }
+      },
+      trace: [
+        { step: 1, tactic: "intro α _ a b h", operational: "Introduce carrier α, Group instance, elements a, b, and hypothesis h : a * b = 1.", logical: "Fix arbitrary group elements a, b satisfying a * b = 1." },
+        { step: 2, tactic: "exact inv_eq_of_mul_eq_one_right h", operational: "Apply lemma inv_eq_of_mul_eq_one_right to hypothesis h, discharging the goal (0 goals remaining).", logical: "Conclude a⁻¹ = b directly by uniqueness of right inverses." }
+      ]
+    };
+
+    let activeMode = "canonical";
+    let selectedClauseIdx = 0;
+
+    function announce(msg) {
+      const el = document.getElementById("sr-announcer");
+      el.textContent = msg;
+    }
+
+    function renderSource(highlightedNodeIds) {
+      const view = document.getElementById("lean-source-view");
+      view.textContent = "";
+      const parts = [
+        { text: "theorem seed_tc_group_eq_inv ", nid: null },
+        { text: "(α : Type)", nid: "n_type_alpha" },
+        { text: " ", nid: null },
+        { text: "[Group α]", nid: "n_inst_group" },
+        { text: " ", nid: null },
+        { text: "(a b : α)", nid: "n_terms_ab" },
+        { text: " ", nid: null },
+        { text: "(h : a * b = 1)", nid: "n_hyp_mul" },
+        { text: " : ", nid: null },
+        { text: "a⁻¹ = b", nid: "n_goal_inv" }
+      ];
+      parts.forEach((p) => {
+        if (p.nid) {
+          const span = document.createElement(highlightedNodeIds.includes(p.nid) ? "mark" : "span");
+          if (highlightedNodeIds.includes(p.nid)) span.className = "active-span";
+          span.tabIndex = 0;
+          span.setAttribute("role", "button");
+          span.setAttribute("aria-label", `Lean source span ${p.text} aligned to node ${p.nid}`);
+          span.textContent = p.text;
+          span.addEventListener("click", () => selectByNodeId(p.nid));
+          span.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              selectByNodeId(p.nid);
+            }
+          });
+          view.appendChild(span);
+        } else {
+          view.appendChild(document.createTextNode(p.text));
+        }
+      });
+    }
+
+    function selectByNodeId(nid) {
+      const data = DEFAULT_BUNDLE.modes[activeMode];
+      const idx = data.clauses.findIndex((c) => c.node_ids.includes(nid));
+      if (idx >= 0) {
+        selectedClauseIdx = idx;
+        renderInspector();
+        announce(`Navigated from Lean node ${nid} to Clause ${idx + 1}: ${data.clauses[idx].text}`);
+      }
+    }
+
+    function renderInspector() {
+      const data = DEFAULT_BUNDLE.modes[activeMode];
+      const badge = document.getElementById("faithfulness-badge");
+      const iconLabel = data.faithfulness_status === "partial" ? "[WARNING: PARTIAL]" :
+                        data.faithfulness_status === "loss_accounted" ? "[DISCLOSED: LOSS-ACCOUNTED]" :
+                        "[VERIFIED: EXACT-STRUCTURAL]";
+      badge.textContent = `${iconLabel} ${data.faithfulness_status} (coverage: ${data.coverage})`;
+      badge.className = data.faithfulness_status === "partial" ? "badge badge-warn" : "badge";
+
+      const clauseList = document.getElementById("clause-list");
+      clauseList.textContent = "";
+      data.clauses.forEach((cl, idx) => {
+        const li = document.createElement("li");
+        li.className = "interactive-item";
+        li.tabIndex = 0;
+        li.setAttribute("role", "option");
+        const isSel = idx === selectedClauseIdx;
+        li.setAttribute("aria-selected", isSel ? "true" : "false");
+        const tag = cl.kind === "formal" ? "[FORMAL]" : "[EXPLANATORY - NON-FORMAL]";
+        li.textContent = `${tag} ${cl.text} (nodes: ${cl.node_ids.join(", ") || "none"})`;
+        li.addEventListener("click", () => {
+          selectedClauseIdx = idx;
+          renderInspector();
+          announce(`Selected clause ${idx + 1}: ${cl.text}. Aligned nodes: ${cl.node_ids.join(", ") || "none"}.`);
+        });
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedClauseIdx = Math.min(data.clauses.length - 1, idx + 1);
+            renderInspector();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedClauseIdx = Math.max(0, idx - 1);
+            renderInspector();
+          } else if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectedClauseIdx = idx;
+            renderInspector();
+          }
+        });
+        clauseList.appendChild(li);
+      });
+
+      const activeClause = data.clauses[selectedClauseIdx] || { node_ids: [], text: "" };
+      renderSource(activeClause.node_ids);
+      document.getElementById("alignment-description").textContent =
+        `Active alignment: Clause ${selectedClauseIdx + 1} <-> Nodes [${activeClause.node_ids.join(", ") || "explanatory-only"}].`;
+
+      const lossList = document.getElementById("loss-list");
+      lossList.textContent = "";
+      const allLoss = [
+        ...data.loss.compressed.map((x) => ({ ...x, tag: "[COMPRESSED]" })),
+        ...data.loss.elided.map((x) => ({ ...x, tag: "[ELIDED]" })),
+        ...data.loss.unrendered.map((x) => ({ ...x, tag: "[UNRENDERED - PARTIAL]" }))
+      ];
+      if (allLoss.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "[ZERO NON-COVERED MATERIAL NODES] All material and critical nodes are directly covered.";
+        lossList.appendChild(li);
+      } else {
+        allLoss.forEach((entry) => {
+          const li = document.createElement("li");
+          li.textContent = `${entry.tag} Node ${entry.node_id} (${entry.reason_code}): ${entry.reason}`;
+          lossList.appendChild(li);
+        });
+      }
+
+      const traceList = document.getElementById("trace-list");
+      traceList.textContent = "";
+      DEFAULT_BUNDLE.trace.forEach((st) => {
+        const li = document.createElement("li");
+        li.tabIndex = 0;
+        li.textContent = `Step ${st.step} [Tactic: ${st.tactic}] — Operational: ${st.operational} | Logical: ${st.logical}`;
+        traceList.appendChild(li);
+      });
+    }
+
+    document.getElementById("mode-select").addEventListener("change", (e) => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      activeMode = e.target.value;
+      selectedClauseIdx = 0;
+      renderInspector();
+      const d = DEFAULT_BUNDLE.modes[activeMode];
+      announce(`Switched mode to ${activeMode}. Faithfulness status is ${d.faithfulness_status}.`);
+    });
+
+    function populateVoices() {
+      if (!window.speechSynthesis) return;
+      const sel = document.getElementById("voice-select");
+      const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+      if (!voices.length) return;
+      const prev = sel.value;
+      sel.textContent = "";
+      voices.sort((a, b) => {
+        const score = (v) => (/natural|neural|aria|jenny|guy|google/i.test(v.name) ? 0 : 1);
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+      if (prev && voices.some((v) => v.name === prev)) sel.value = prev;
+    }
+
+    if (window.speechSynthesis) {
+      populateVoices();
+      window.speechSynthesis.onvoiceschanged = populateVoices;
+    }
+
+    document.getElementById("rate-slider").addEventListener("input", (e) => {
+      document.getElementById("rate-val").textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+
+    document.getElementById("read-aloud-btn").addEventListener("click", () => {
+      if (!window.speechSynthesis) {
+        announce("Browser speech synthesis is unavailable; copy W3C SSML or run gloss speak for offline neural audio.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const data = DEFAULT_BUNDLE.modes[activeMode];
+      const chosenName = document.getElementById("voice-select").value;
+      const voice = window.speechSynthesis.getVoices().find((v) => v.name === chosenName) || null;
+      const rate = Number(document.getElementById("rate-slider").value) || 0.95;
+
+      function speakClause(idx) {
+        if (idx >= data.clauses.length) {
+          announce("Finished reading all clauses.");
+          return;
+        }
+        selectedClauseIdx = idx;
+        renderInspector();
+        const utt = new SpeechSynthesisUtterance(data.clauses[idx].text);
+        if (voice) utt.voice = voice;
+        utt.rate = rate;
+        utt.onend = () => setTimeout(() => speakClause(idx + 1), 220);
+        window.speechSynthesis.speak(utt);
+      }
+      announce(`Reading ${data.clauses.length} clauses aloud in ${activeMode} mode.`);
+      speakClause(0);
+    });
+
+    document.getElementById("stop-speech-btn").addEventListener("click", () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      announce("Stopped speech playback.");
+    });
+
+    document.getElementById("copy-text-btn").addEventListener("click", () => {
+      const txt = DEFAULT_BUNDLE.modes[activeMode].clauses.map((c) => c.text).join(" ");
+      if (navigator.clipboard) navigator.clipboard.writeText(txt);
+      announce("Copied rendered English text to clipboard.");
+    });
+
+    document.getElementById("copy-json-btn").addEventListener("click", () => {
+      const js = JSON.stringify(DEFAULT_BUNDLE.modes[activeMode], null, 2);
+      if (navigator.clipboard) navigator.clipboard.writeText(js);
+      announce("Copied RenderingArtifact JSON to clipboard.");
+    });
+
+    document.getElementById("copy-ssml-btn").addEventListener("click", () => {
+      const ssml = DEFAULT_BUNDLE.modes[activeMode].ssml;
+      if (navigator.clipboard) navigator.clipboard.writeText(ssml);
+      announce("Copied W3C SSML markup to clipboard.");
+    });
+
+    renderInspector();
+  </script>
+</body>
+</html>

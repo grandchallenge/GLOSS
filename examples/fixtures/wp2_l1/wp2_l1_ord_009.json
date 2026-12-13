@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l1.ord.009",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_ord_009_nat_ne_of_gt (a b : Nat) (h : a > b) : a ≠ b := Nat.ne_of_gt h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_ord_009_nat_ne_of_gt"
+  },
+  "expectations": {
+    "critical_features": [
+      "relation"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "reverse_relation",
+      "weaken_relation_le"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "order",
+    "relations"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 179
+  }
+}

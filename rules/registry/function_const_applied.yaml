@@ -1,0 +1,42 @@
+rule_id: function.const_applied
+version: 1.0.0
+status: approved
+class: compression
+match:
+  head: Function.const
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - domain
+  - value
+  - arg
+  preconditions: []
+renderings:
+  canonical: the constant function on {domain} with value {value} evaluated at {arg}
+  spoken: constant {value} on {domain} at {arg}
+  mathematical: constant {value} at {arg}
+loss_policy:
+  classification: compression
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - wp2.l0.poly.020
+  negative:
+  - wp2.l0.poly.015
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Function.const
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

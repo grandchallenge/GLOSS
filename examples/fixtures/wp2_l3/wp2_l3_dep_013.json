@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.013",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_013_fin_val_eq_of_eq (n : Nat) (i j : Fin n) (h : i = j) : (i : Nat) = (j : Nat) := congrArg Fin.val h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_013_fin_val_eq_of_eq"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 373
+  }
+}

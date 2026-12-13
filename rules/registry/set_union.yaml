@@ -1,0 +1,41 @@
+rule_id: set.union
+version: 1.0.0
+status: approved
+class: lexical
+match:
+  head: Union.union
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - s
+  - t
+  preconditions: []
+renderings:
+  canonical: the union of {s} and {t}
+  spoken: '{s} union {t}'
+  mathematical: '{s} ∪ {t}'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - union_pos
+  negative:
+  - inter_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Union.union
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

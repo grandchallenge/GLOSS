@@ -1,0 +1,37 @@
+{
+  "fixture_id": "seed.rel.nat_lt_of_lt_of_le",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_rel_nat_lt_le (a b c : Nat) (h1 : a < b) (h2 : b ≤ c) : a < c := Nat.lt_of_lt_of_le h1 h2",
+    "declaration": "Gloss.SeedFixtures.seed_rel_nat_lt_le"
+  },
+  "expectations": {
+    "critical_features": [
+      "relation",
+      "order_lt",
+      "order_le",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_relation",
+      "weaken_relation_le",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "relations",
+    "order"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 31
+  }
+}

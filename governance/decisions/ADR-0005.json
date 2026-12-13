@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0005",
+  "title": "Learned proposal with governed Council rule promotion",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "Scaling idiomatic mathematical phrasing across Mathlib requires hundreds of construct rules, but unreviewed automated rule induction risks silent semantic drift and rule collisions.",
+  "decision": "Candidate rules may be mined via structural anti-unification or proposed by models, but production activation requires schema validation, positive and near-miss negative fixtures, zero unresolved precedence collisions, and Council review.",
+  "consequences": [
+    "Rules match fully qualified Lean symbol names and typed slot arities only.",
+    "Rule registry SHA-256 is embedded in every RenderingArtifact for reproducibility.",
+    "Deprecated rules retain tombstones and replacement IDs; rule IDs are never reused."
+  ],
+  "supersedes": null
+}

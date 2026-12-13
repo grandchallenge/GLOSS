@@ -1,0 +1,40 @@
+rule_id: algebra.irreducible
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: Irreducible
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - p
+  preconditions: []
+renderings:
+  canonical: '{p} is an irreducible element'
+  spoken: '{p} is non-unit and cannot factor into non-units'
+  mathematical: '{p} is irreducible'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - irred_pos
+  negative:
+  - prime_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Irreducible
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

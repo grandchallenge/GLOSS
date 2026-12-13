@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.binders.dependent_family",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_binders_dependent_family (α : Type) (β : α → Type) (f : (x : α) → β x) (a : α) : f a = f a := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_binders_dependent_family"
+  },
+  "expectations": {
+    "critical_features": [
+      "dependent_function",
+      "application",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "move_binder_scope"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "binders",
+    "dependent"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 5
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l0.poly.022",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_poly_022_lambda_flip_apply (α β γ : Type) (f : α → β → γ) (a : α) (b : β) : (fun y x => f x y) b a = f a b := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_poly_022_lambda_flip_apply"
+  },
+  "expectations": {
+    "critical_features": [
+      "lambda",
+      "application",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "core",
+    "equality"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 47
+  }
+}

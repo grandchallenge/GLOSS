@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.043",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_043_dependent_forall_apply (α : Type) (β : α → Type) (P : (a : α) → β a → Prop) (f : (a : α) → β a) (h : ∀ a : α, ∀ b : β a, P a b) : ∀ a : α, P a (f a) := fun a => h a (f a)",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_043_dependent_forall_apply"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 163
+  }
+}

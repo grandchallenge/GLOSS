@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>GLOSS v1.0.0 — Grounded Lean Output with Structural Semantics (Interactive Demo)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --accent-soft: #dbeafe;
+      --ok-bg: #dcfce7;
+      --ok-border: #15803d;
+      --warn-bg: #fef3c7;
+      --warn-border: #b45309;
+      --err-bg: #fee2e2;
+      --err-border: #b91c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 1.25rem;
+      line-height: 1.55;
+      max-width: 1200px;
+      margin-inline: auto;
+    }
+    header, section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 1rem;
+    }
+    h1 { margin: 0 0 0.35rem 0; font-size: 1.5rem; }
+    h2 { margin: 0 0 0.65rem 0; font-size: 1.12rem; }
+    .subtitle { color: var(--muted); margin: 0 0 0.85rem 0; font-size: 0.95rem; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+    .trust-banner {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--accent);
+      padding: 0.6rem 0.85rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      margin-bottom: 0.9rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    button, select, input[type="range"] {
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+    button:focus-visible, select:focus-visible, [tabindex="0"]:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
+    .badge-ok { background: var(--ok-bg); border-color: var(--ok-border); }
+    .badge-loss { background: var(--accent-soft); border-color: var(--accent); }
+    .badge-partial { background: var(--warn-bg); border-color: var(--warn-border); }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin-top: 0.75rem;
+    }
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.6rem 0.8rem;
+    }
+    .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .stat-value { font-size: 1.12rem; font-weight: 700; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 1rem;
+    }
+    pre.code-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.88rem;
+      margin: 0 0 0.6rem 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .rendered-prose {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.8rem 1rem;
+      font-size: 1.02rem;
+      margin-bottom: 0.75rem;
+    }
+    ol.clause-list, ul.loss-list, ol.trace-list {
+      padding-left: 1.25rem;
+      margin: 0.4rem 0;
+    }
+    li.interactive-item {
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.35rem;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    li.interactive-item[aria-selected="true"] {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    .audio-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.7rem 0.9rem;
+      margin-top: 0.5rem;
+    }
+    audio { height: 36px; max-width: 320px; }
+    details { margin-top: 0.6rem; }
+    summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 0.82rem;
+      padding: 0.6rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+    .meta-line { font-size: 0.84rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <a href="#clauses-heading" class="sr-only">Skip to aligned English clauses</a>
+
+  <header role="banner">
+    <h1>GLOSS v1.0.0 — Grounded Lean Output with Structural Semantics</h1>
+    <p class="subtitle">
+      Standalone interactive showcase of real Lean <code>v4.32.0</code> / Mathlib <code>v4.32.0</code> SemanticIR extractions, deterministic &amp; spoken English renderings, node-level loss accounting, and InfoTree proof-state narration.
+    </p>
+    <div class="trust-banner" role="note">
+      <strong>Trust Boundary [Non-Authoritative Interpretation]:</strong>
+      Lean 4 kernel elaboration is formal authority. Generated English, W3C SSML, and proof narrations are grounded interpretations with explicit node-level loss accounting and zero mathematical certification authority.
+    </div>
+    <div id="sr-announcer" aria-live="polite" aria-atomic="true" class="sr-only"></div>
+
+    <div class="toolbar" role="toolbar" aria-label="Theorem and rendering mode controls">
+      <label for="theorem-select"><strong>Theorem:</strong></label>
+      <select id="theorem-select" aria-label="Select Lean 4 theorem showcase"></select>
+
+      <label for="mode-select"><strong>Mode:</strong></label>
+      <select id="mode-select" aria-label="Select GLOSS rendering mode">
+        <option value="canonical">Canonical Controlled English</option>
+        <option value="mathematical">Mathematical English (Rules + Compression)</option>
+        <option value="spoken">Spoken / Screen-Reader English + W3C SSML</option>
+        <option value="pedagogical">Pedagogical English [Explanatory Tagged]</option>
+        <option value="summary">Loss-Accounted Summary</option>
+      </select>
+
+      <span id="faithfulness-badge" class="badge badge-ok" role="status" aria-label="Faithfulness status">
+        Loading...
+      </span>
+    </div>
+
+    <div class="audio-panel" aria-label="Neural and browser speech playback">
+      <div>
+        <strong>Offline Neural Voice (<code>en_US-lessac-medium</code>):</strong><br/>
+        <audio id="neural-audio" controls preload="metadata" aria-label="Pre-synthesized Piper neural voice audio"></audio>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+        <button type="button" id="read-aloud-btn" class="primary" aria-label="Read aloud active mode clauses with synchronized highlighting">Read Aloud (Live Sync)</button>
+        <button type="button" id="stop-speech-btn" aria-label="Stop browser speech playback">Stop</button>
+        <label for="voice-select" class="sr-only">Browser Voice</label>
+        <select id="voice-select" aria-label="Select browser speech voice"><option value="">Browser Default Voice</option></select>
+        <label for="rate-slider">Rate: <span id="rate-val">0.95x</span></label>
+        <input type="range" id="rate-slider" min="0.7" max="1.4" step="0.05" value="0.95" aria-label="Speech playback rate" />
+      </div>
+    </div>
+
+    <div class="toolbar" style="margin-top:0.65rem; margin-bottom:0;">
+      <button type="button" id="copy-text-btn">Copy Text</button>
+      <button type="button" id="copy-ssml-btn">Copy W3C SSML 1.0</button>
+      <button type="button" id="copy-json-btn">Copy RenderingArtifact JSON</button>
+      <span id="ir-stats" class="meta-line"></span>
+    </div>
+
+    <div id="benchmark-bar" class="stats-bar" aria-label="WP9 Conformance Benchmark Summary"></div>
+  </header>
+
+  <main class="grid" role="main">
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">1. Authoritative Lean 4 Declaration &amp; Rendered Prose</h2>
+      <pre class="code-box" id="lean-source-view" tabindex="0"></pre>
+      <div class="rendered-prose" id="rendered-prose-box" aria-live="polite"></div>
+      <p id="alignment-description" class="meta-line"></p>
+
+      <details>
+        <summary>Inspect W3C SSML 1.0 &amp; Raw RenderingArtifact JSON</summary>
+        <pre class="code-box" id="ssml-preview" style="margin-top:0.5rem; font-size:0.8rem;"></pre>
+        <pre class="code-box" id="json-preview" style="max-height:260px; font-size:0.78rem;"></pre>
+      </details>
+    </section>
+
+    <section aria-labelledby="clauses-heading">
+      <h2 id="clauses-heading">2. Clause-Aligned Grounding (Keyboard Navigable)</h2>
+      <ol id="clause-list" class="clause-list" role="listbox" aria-label="Aligned English clauses"></ol>
+
+      <h2 id="loss-heading" style="margin-top:1rem;">3. Explicit Node-Level Loss Disclosure</h2>
+      <ul id="loss-list" class="loss-list" aria-label="Disclosed compressed, elided, and unrendered nodes"></ul>
+    </section>
+  </main>
+
+  <section aria-labelledby="trace-heading">
+    <h2 id="trace-heading">4. Live InfoTree Proof-State Delta Narration (<code>ProofTraceBenchmark.lean</code>)</h2>
+    <ol id="trace-list" class="trace-list" aria-label="Synchronized tactic proof transitions"></ol>
+  </section>
+
+  <section aria-labelledby="custom-heading">
+    <h2 id="custom-heading">5. Inspect Your Own Local <code>RenderingArtifact</code> JSON</h2>
+    <p class="meta-line">
+      Run <code>python -m gloss.cli render --input your.ir.json --mode spoken --format json</code> locally and paste the output below to inspect clauses, loss accounting, and W3C SSML client-side (zero data leaves your browser):
+    </p>
+    <textarea id="custom-json-input" placeholder='Paste any GLOSS RenderingArtifact JSON here...' aria-label="Paste custom RenderingArtifact JSON"></textarea>
+    <div class="toolbar" style="margin-top:0.5rem;">
+      <button type="button" id="load-custom-btn" class="primary">Load Custom Artifact</button>
+      <span id="custom-status" class="meta-line" role="status"></span>
+    </div>
+  </section>
+
+  <script>
+    let BUNDLE = null;
+    let activeTheoremIdx = 0;
+    let activeMode = "canonical";
+    let selectedClauseIdx = 0;
+    let customArtifact = null;
+
+    function announce(msg) {
+      document.getElementById("sr-announcer").textContent = msg;
+    }
+
+    function getActiveModeData() {
+      if (customArtifact) {
+        return {
+          title: "Custom Imported RenderingArtifact",
+          source: (customArtifact.provenance && customArtifact.provenance.declaration) || "(custom JSON)",
+          node_count: "—",
+          binder_count: "—",
+          audio_url: null,
+          modeData: {
+            faithfulness_status: customArtifact.faithfulness_status,
+            exact_coverage: customArtifact.loss.exact_coverage,
+            effective_coverage: customArtifact.loss.effective_coverage,
+            text: customArtifact.text,
+            clauses: customArtifact.clauses || [],
+            loss: customArtifact.loss || { compressed: [], elided: [], unrendered: [] },
+            warnings: customArtifact.warnings || [],
+            ssml: (customArtifact.speech && customArtifact.speech.ssml) || null,
+            full_artifact: customArtifact
+          }
+        };
+      }
+      const thm = BUNDLE.theorems[activeTheoremIdx];
+      return {
+        title: thm.title,
+        source: thm.source,
+        node_count: thm.node_count,
+        binder_count: thm.binder_count,
+        audio_url: thm.audio_url,
+        modeData: thm.modes[activeMode]
+      };
+    }
+
+    function renderAll() {
+      if (!BUNDLE && !customArtifact) return;
+      const cur = getActiveModeData();
+      const d = cur.modeData;
+
+      // Faithfulness badge (non-color textual status prefix + color)
+      const badge = document.getElementById("faithfulness-badge");
+      const status = d.faithfulness_status;
+      const covPct = ((d.effective_coverage || 0) * 100).toFixed(1);
+      const exactPct = ((d.exact_coverage || 0) * 100).toFixed(1);
+      if (status === "partial") {
+        badge.className = "badge badge-partial";
+        badge.textContent = `[WARNING: PARTIAL] ${status} | exact ${exactPct}% | effective ${covPct}%`;
+      } else if (status === "loss_accounted" || status === "equivalent_conventional") {
+        badge.className = "badge badge-loss";
+        badge.textContent = `[DISCLOSED: ${status.toUpperCase()}] exact ${exactPct}% | effective ${covPct}%`;
+      } else {
+        badge.className = "badge badge-ok";
+        badge.textContent = `[VERIFIED: EXACT-STRUCTURAL] exact ${exactPct}% | effective ${covPct}%`;
+      }
+
+      document.getElementById("ir-stats").textContent =
+        `IR Nodes: ${cur.node_count} | Binders: ${cur.binder_count} | Warnings: ${(d.warnings || []).length}`;
+      document.getElementById("lean-source-view").textContent = cur.source;
+      document.getElementById("rendered-prose-box").textContent = d.text;
+
+      // Neural MP3 audio player
+      const audioEl = document.getElementById("neural-audio");
+      if (cur.audio_url) {
+        if (audioEl.getAttribute("src") !== cur.audio_url) {
+          audioEl.setAttribute("src", cur.audio_url);
+        }
+        audioEl.style.display = "inline-block";
+      } else {
+        audioEl.removeAttribute("src");
+        audioEl.style.display = "none";
+      }
+
+      // Clauses
+      const clauseList = document.getElementById("clause-list");
+      clauseList.textContent = "";
+      if (selectedClauseIdx >= d.clauses.length) selectedClauseIdx = 0;
+      d.clauses.forEach((cl, idx) => {
+        const li = document.createElement("li");
+        li.className = "interactive-item";
+        li.tabIndex = 0;
+        li.setAttribute("role", "option");
+        li.setAttribute("aria-selected", idx === selectedClauseIdx ? "true" : "false");
+        const tag = cl.kind === "formal" ? "[FORMAL]" : `[${cl.kind.toUpperCase()} — 0 COVERAGE CREDIT]`;
+        li.textContent = `${tag} ${cl.text}  (nodes: ${cl.node_ids.length})`;
+        li.addEventListener("click", () => {
+          selectedClauseIdx = idx;
+          renderAll();
+          announce(`Selected clause ${idx + 1}: ${cl.text}`);
+        });
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowDown") {
+            e.preventDefault();
+            selectedClauseIdx = Math.min(d.clauses.length - 1, idx + 1);
+            renderAll();
+          } else if (e.key === "ArrowUp") {
+            e.preventDefault();
+            selectedClauseIdx = Math.max(0, idx - 1);
+            renderAll();
+          }
+        });
+        clauseList.appendChild(li);
+      });
+
+      const activeCl = d.clauses[selectedClauseIdx] || { id: "-", node_ids: [] };
+      document.getElementById("alignment-description").textContent =
+        `Active clause ${activeCl.id}: grounded to ${activeCl.node_ids.length} SemanticIR node(s) [${activeCl.node_ids.slice(0, 6).join(", ")}${activeCl.node_ids.length > 6 ? ", ..." : ""}].`;
+
+      // Loss disclosure
+      const lossList = document.getElementById("loss-list");
+      lossList.textContent = "";
+      const allLoss = [
+        ...(d.loss.compressed || []).map((x) => ({ ...x, tag: "[COMPRESSED]" })),
+        ...(d.loss.elided || []).map((x) => ({ ...x, tag: "[ELIDED]" })),
+        ...(d.loss.unrendered || []).map((x) => ({ ...x, tag: "[UNRENDERED - PARTIAL]" }))
+      ];
+      if (!allLoss.length) {
+        const li = document.createElement("li");
+        li.textContent = "[ZERO NON-COVERED MATERIAL NODES] Every material and critical node is directly covered.";
+        lossList.appendChild(li);
+      } else {
+        allLoss.forEach((entry) => {
+          const li = document.createElement("li");
+          li.textContent = `${entry.tag} ${entry.node_id} (${entry.reason_code}): ${entry.reason}`;
+          lossList.appendChild(li);
+        });
+      }
+
+      const ssmlStr = d.ssml || (BUNDLE && !customArtifact && BUNDLE.theorems[activeTheoremIdx].modes.spoken.ssml) || "(switch to spoken mode for W3C SSML)";
+      document.getElementById("ssml-preview").textContent = ssmlStr;
+      document.getElementById("json-preview").textContent = JSON.stringify(d.full_artifact, null, 2);
+    }
+
+    function populateVoices() {
+      if (!window.speechSynthesis) return;
+      const sel = document.getElementById("voice-select");
+      const voices = window.speechSynthesis.getVoices().filter((v) => v.lang.toLowerCase().startsWith("en"));
+      if (!voices.length) return;
+      sel.textContent = "";
+      voices.sort((a, b) => {
+        const score = (v) => (/natural|neural|aria|jenny|guy|google/i.test(v.name) ? 0 : 1);
+        return score(a) - score(b) || a.name.localeCompare(b.name);
+      });
+      voices.forEach((v) => {
+        const opt = document.createElement("option");
+        opt.value = v.name;
+        opt.textContent = `${v.name} (${v.lang})`;
+        sel.appendChild(opt);
+      });
+    }
+
+    async function init() {
+      const resp = await fetch("demo_bundle.json");
+      BUNDLE = await resp.json();
+
+      const sel = document.getElementById("theorem-select");
+      BUNDLE.theorems.forEach((t, idx) => {
+        const opt = document.createElement("option");
+        opt.value = String(idx);
+        opt.textContent = t.title;
+        sel.appendChild(opt);
+      });
+
+      const b = BUNDLE.benchmark;
+      const cards = [
+        ["Lean / Mathlib Pin", `${BUNDLE.lean_version} / ${BUNDLE.mathlib_version}`],
+        ["Kernel-Checked Fixtures", `${b.total_declarations} (${b.partial_opaque_abstentions} opaque)`],
+        ["Critical-Node Recall", `${(b.critical_node_recall * 100).toFixed(2)}%`],
+        ["12-Class Mutation Rejection", `${b.mutations_rejected} / ${b.mutations_total} (100%)`],
+        ["Governed Rules", `${BUNDLE.rule_count} approved`],
+        ["Render Latency (p50 / p95)", `${b.p50_ms.toFixed(2)} / ${b.p95_ms.toFixed(2)} ms`]
+      ];
+      const bar = document.getElementById("benchmark-bar");
+      cards.forEach(([k, v]) => {
+        const div = document.createElement("div");
+        div.className = "stat-card";
+        div.innerHTML = `<div class="stat-label">${k}</div><div class="stat-value">${v}</div>`;
+        bar.appendChild(div);
+      });
+
+      const traceList = document.getElementById("trace-list");
+      BUNDLE.proof_trace.forEach((st) => {
+        const li = document.createElement("li");
+        li.style.marginBottom = "0.45rem";
+        li.innerHTML = `<strong>Step ${st.step} [<code>${st.tactic}</code>]</strong> — <em>Operational:</em> ${st.operational} | <em>Logical:</em> ${st.logical}`;
+        traceList.appendChild(li);
+      });
+
+      if (window.speechSynthesis) {
+        populateVoices();
+        window.speechSynthesis.onvoiceschanged = populateVoices;
+      }
+      renderAll();
+    }
+
+    document.getElementById("theorem-select").addEventListener("change", (e) => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      customArtifact = null;
+      activeTheoremIdx = Number(e.target.value);
+      selectedClauseIdx = 0;
+      renderAll();
+    });
+
+    document.getElementById("mode-select").addEventListener("change", (e) => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      customArtifact = null;
+      activeMode = e.target.value;
+      selectedClauseIdx = 0;
+      renderAll();
+    });
+
+    document.getElementById("rate-slider").addEventListener("input", (e) => {
+      document.getElementById("rate-val").textContent = `${Number(e.target.value).toFixed(2)}x`;
+    });
+
+    document.getElementById("read-aloud-btn").addEventListener("click", () => {
+      if (!window.speechSynthesis) {
+        announce("Browser speech synthesis unavailable; use the pre-rendered Piper neural audio player.");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const d = getActiveModeData().modeData;
+      const chosen = document.getElementById("voice-select").value;
+      const voice = window.speechSynthesis.getVoices().find((v) => v.name === chosen) || null;
+      const rate = Number(document.getElementById("rate-slider").value) || 0.95;
+
+      function speakAt(idx) {
+        if (idx >= d.clauses.length) {
+          announce("Finished reading all clauses.");
+          return;
+        }
+        selectedClauseIdx = idx;
+        renderAll();
+        const utt = new SpeechSynthesisUtterance(d.clauses[idx].text);
+        if (voice) utt.voice = voice;
+        utt.rate = rate;
+        utt.onend = () => setTimeout(() => speakAt(idx + 1), 220);
+        window.speechSynthesis.speak(utt);
+      }
+      speakAt(0);
+    });
+
+    document.getElementById("stop-speech-btn").addEventListener("click", () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById("neural-audio").pause();
+      announce("Stopped playback.");
+    });
+
+    document.getElementById("copy-text-btn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(getActiveModeData().modeData.text);
+      announce("Copied rendered text.");
+    });
+
+    document.getElementById("copy-ssml-btn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("ssml-preview").textContent);
+      announce("Copied W3C SSML 1.0.");
+    });
+
+    document.getElementById("copy-json-btn").addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("json-preview").textContent);
+      announce("Copied RenderingArtifact JSON.");
+    });
+
+    document.getElementById("load-custom-btn").addEventListener("click", () => {
+      const raw = document.getElementById("custom-json-input").value.trim();
+      const st = document.getElementById("custom-status");
+      try {
+        const parsed = JSON.parse(raw);
+        if (!parsed.clauses || !parsed.loss || !parsed.faithfulness_status) {
+          throw new Error("Missing required RenderingArtifact fields (clauses, loss, faithfulness_status).");
+        }
+        customArtifact = parsed;
+        selectedClauseIdx = 0;
+        renderAll();
+        st.textContent = "Loaded custom RenderingArtifact cleanly (client-side only).";
+      } catch (err) {
+        st.textContent = `Invalid JSON: ${err.message}`;
+      }
+    });
+
+    init().catch((err) => {
+      document.getElementById("faithfulness-badge").textContent = `Load error: ${err.message}`;
+    });
+  </script>
+</body>
+</html>

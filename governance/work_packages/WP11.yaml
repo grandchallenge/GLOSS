@@ -1,0 +1,27 @@
+id: WP11
+title: Security, performance, accessibility, and supply-chain hardening
+owner: Security Reviewer
+dependencies:
+- WP9
+- WP10
+deliverables:
+- gloss/sandbox.py isolated --no-network subprocess runner and artifact/graph/regex input-limit guards
+- gloss/sbom.py CycloneDX/SPDX-compatible SBOM generator, compatibility rehearsal report, and latency profiler
+- Failure-injection and adversarial docstring prompt-isolation test suite
+acceptance_criteria:
+- Oversized graphs, cyclic dependencies, corrupt caches, model timeouts, and prompt-injected docstrings fail safely with structured diagnostics.
+- Deterministic rendering p95 latency is below 100 ms per IR artifact.
+- SBOM, license audit, and MANIFEST.sha256 checksums verify cleanly.
+required_reviews:
+- Security Reviewer
+- Accessibility Reviewer
+- Mechanist
+- Verifier
+evidence:
+- gloss/sandbox.py
+- gloss/sbom.py
+- docs/SBOM.cdx.json
+- docs/COMPATIBILITY_REPORT.md
+- tests/test_gloss_wp11_security_and_hardening.py
+unresolved_obligations: []
+status: complete

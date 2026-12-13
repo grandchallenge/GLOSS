@@ -1,0 +1,34 @@
+{
+  "fixture_id": "wp2.l2.fn.005",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l2_fn_005_surj_of_comp (α β γ : Type) (g : β → γ) (f : α → β) (h : Function.Surjective (g ∘ f)) : Function.Surjective g := Function.Surjective.of_comp h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l2_fn_005_surj_of_comp"
+  },
+  "expectations": {
+    "critical_features": [
+      "application"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis",
+      "reverse_composition"
+    ]
+  },
+  "tags": [
+    "L2",
+    "wp2",
+    "construct",
+    "function"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 275
+  }
+}

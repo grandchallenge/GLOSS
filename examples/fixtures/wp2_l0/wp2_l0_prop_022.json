@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l0.prop.022",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l0_prop_022_and_true_iff (P : Prop) : (P ∧ True) ↔ P := ⟨fun h => h.1, fun p => ⟨p, True.intro⟩⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_prop_022_and_true_iff"
+  },
+  "expectations": {
+    "critical_features": [
+      "conjunction",
+      "iff"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "logic",
+    "prop"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 22
+  }
+}

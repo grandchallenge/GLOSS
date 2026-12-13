@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.rel.eq_trans",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_rel_eq_trans (α : Type) (a b c : α) (h1 : a = b) (h2 : b = c) : a = c := h1.trans h2",
+    "declaration": "Gloss.SeedFixtures.seed_rel_eq_trans"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "equality",
+    "relations"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 28
+  }
+}

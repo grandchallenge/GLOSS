@@ -1,0 +1,25 @@
+id: WP5
+title: Proof-state tracing and delta narration
+owner: Formalist
+dependencies:
+- WP2
+deliverables:
+- scaffold/Gloss/Trace.lean InfoTree tactic-step extractor and state-delta engine
+- gloss/trace.py operational, logical, and experimental mathematical narrators across 18+ tactic adapters
+- Curated L5-L6 proof-trace benchmark validating against schemas/proof_trace.schema.json
+acceptance_criteria:
+- Operational narration accuracy >= 90% and logical narration accuracy >= 80% on the curated tactic benchmark.
+- Tactic adapters verify observed goal/context deltas rather than trusting tactic labels alone.
+- Mathematical narration is gated as experimental and never invents ungrounded motivation.
+required_reviews:
+- Formalist
+- Composer
+- Verifier
+evidence:
+- scaffold/Gloss/Trace.lean
+- gloss/trace.py
+- examples/lean/ProofTraceBenchmark.lean
+- examples/outputs/proof_benchmark.trace.json
+- tests/test_gloss_wp5_proof_trace.py
+unresolved_obligations: []
+status: complete

@@ -1,0 +1,25 @@
+# Virtual environments and Python caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Lean / Lake build and cache artifacts
+scaffold/.lake/
+scaffold/build/
+*.olean
+*.olean.server
+*.olean.private
+*.ilean
+*.ir
+*.c
+*.trace
+
+# Ephemeral logs and generated non-fixture corpora (Rule 11)
+*.log
+corpus_data/
+artifacts/runs/
+.gloss_cache/

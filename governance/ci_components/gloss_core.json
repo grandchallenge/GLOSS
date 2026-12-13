@@ -1,0 +1,54 @@
+{
+  "contract_id": "GCL-CIR-001",
+  "version": "1.0.0",
+  "component_id": "gloss_core",
+  "owner": "GLOSS core compiler, schemas, rules, evaluation, and interfaces",
+  "paths": {
+    "exact": [
+      ".gitignore",
+      "INITIATION_REPORT.md",
+      "MANIFEST.md",
+      "MASTER_SPEC.md",
+      "Makefile",
+      "README.md",
+      "RELEASE_REPORT.md",
+      "VERSION",
+      "governance/ADR_TEMPLATE.md",
+      "governance/PULL_REQUEST_TEMPLATE.md",
+      "governance/RELEASE_CHECKLIST.md",
+      "governance/agent_review.template.yaml",
+      "governance/rule_proposal.template.yaml",
+      "governance/work_package.template.yaml",
+      "scripts/bootstrap_wp0.py",
+      "scripts/build_pages_site.py",
+      "scripts/generate_manifest.py",
+      "scripts/generate_wp2_fixtures.py",
+      "scripts/generate_wp4_rules.py",
+      "scripts/requirements-dev.txt",
+      "scripts/validate_package.py"
+    ],
+    "prefixes": [
+      "docs/",
+      "examples/",
+      "gloss/",
+      "governance/decisions/",
+      "governance/reviews/",
+      "governance/work_packages/",
+      "prompts/",
+      "rules/",
+      "scaffold/",
+      "schemas/",
+      "site/",
+      "ui/"
+    ],
+    "test_prefixes": [
+      "tests/test_gloss_"
+    ]
+  },
+  "depends_on": [
+    "ci_routing"
+  ],
+  "checks": [
+    "gloss-package-contracts"
+  ]
+}

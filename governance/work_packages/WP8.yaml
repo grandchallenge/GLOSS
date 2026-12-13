@@ -1,0 +1,24 @@
+id: WP8
+title: Semantic backtranslation cycle and contrastive mutations
+owner: Formalist
+dependencies:
+- WP3
+- WP6
+deliverables:
+- gloss/backtranslate.py controlled-English-to-Lean backtranslator and 6-level equivalence checker
+- gloss/mutations.py 12-family contrastive semantic mutation generator
+acceptance_criteria:
+- Structural + kernel equivalence (Levels 3-5) materially outperforms compile-only filtering (Level 2) on mutation rejection.
+- All 12 mutation classes record mutated node IDs, intended semantic effects, and per-class detection rates.
+- No evaluation metric reports compilation alone as semantic equivalence.
+required_reviews:
+- Formalist
+- Adversary
+- Experimentalist
+- Verifier
+evidence:
+- gloss/backtranslate.py
+- gloss/mutations.py
+- tests/test_gloss_wp8_wp9_backtranslation_eval.py
+unresolved_obligations: []
+status: complete

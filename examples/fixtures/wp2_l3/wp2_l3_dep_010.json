@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.010",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_010_coe_nat_int_ne_neg_succ (m n : Nat) : (m : Int) ≠ Int.negSucc n := fun h => Int.noConfusion h",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_010_coe_nat_int_ne_neg_succ"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 370
+  }
+}

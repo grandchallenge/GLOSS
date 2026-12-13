@@ -1,0 +1,41 @@
+rule_id: nat.lcm
+version: 1.0.0
+status: approved
+class: lexical
+match:
+  head: Nat.lcm
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - m
+  - n
+  preconditions: []
+renderings:
+  canonical: the least common multiple of {m} and {n}
+  spoken: l c m of {m} and {n}
+  mathematical: lcm({m}, {n})
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - lcm_pos
+  negative:
+  - gcd_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head Nat.lcm
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

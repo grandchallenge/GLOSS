@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.quant.exists_intro",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_quant_exists_intro (α : Type) (P : α → Prop) (a : α) (h : P a) : ∃ x : α, P x := ⟨a, h⟩",
+    "declaration": "Gloss.SeedFixtures.seed_quant_exists_intro"
+  },
+  "expectations": {
+    "critical_features": [
+      "existential_quantifier",
+      "hypothesis"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 8
+  }
+}

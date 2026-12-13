@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0007",
+  "title": "Compilation is never sufficient for backtranslation faithfulness",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "A backtranslated Lean statement (such as True or a weakened implication) can parse and typecheck cleanly in Lean while completely corrupting the original theorem's mathematical content.",
+  "decision": "Backtranslation evaluation enforces a 6-level equivalence ladder (parse, elaborate, normalized-IR alpha-isomorphism, definitional equality, Lean-proved P <-> Q, human adjudication) paired with 12 contrastive semantic mutation families.",
+  "consequences": [
+    "Every backtranslation run preserves all cycle intermediates: P, IR(P), E, Q, and IR(Q).",
+    "Benchmarks report mutation rejection rates per mutation class alongside structural and kernel equivalence.",
+    "No publication or UI surface may equate elaboration success with semantic equivalence."
+  ],
+  "supersedes": null
+}

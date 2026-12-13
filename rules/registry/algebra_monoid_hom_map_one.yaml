@@ -1,0 +1,40 @@
+rule_id: algebra.monoid_hom_map_one
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: map_one
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - f
+  preconditions: []
+renderings:
+  canonical: '{f} preserves the multiplicative identity'
+  spoken: '{f} maps one to one'
+  mathematical: '{f}(1) = 1'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - map_one_pos
+  negative:
+  - map_zero_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head map_one
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

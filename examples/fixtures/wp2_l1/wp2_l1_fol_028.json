@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.028",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_028_forall_prod_iff (α β : Type) (P : α × β → Prop) : (∀ p : α × β, P p) ↔ (∀ a : α, ∀ b : β, P (a, b)) := ⟨fun h a b => h (a, b), fun h p => h p.1 p.2⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_028_forall_prod_iff"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 148
+  }
+}

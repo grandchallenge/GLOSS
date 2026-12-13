@@ -1,0 +1,36 @@
+artifact_id: GLOSS-WP7
+artifact_type: work_package
+work_package: WP7
+reviews:
+- role: Composer
+  reviewer: gcl-codex:pass:wp7-composer-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/ensemble.py
+  - docs/MODEL_CARD.md
+  notes: Verified structured clause-planner baselines (B0-B4), multi-candidate ensemble disagreement scoring, repair loop with audit trace, and deterministic ablation runner.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp7-formalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/ensemble.py
+  - tests/test_gloss_wp6_wp7_corpus_ensemble.py
+  notes: Verified that learned candidates cannot self-certify coverage or faithfulness; hard validators deterministically reject omitted critical nodes, dropped negations, flipped quantifiers, weakened relations, and ungrounded identifiers.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp7-adversary-readonly-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp6_wp7_corpus_ensemble.py
+  notes: '[mode=non_authoring_read_only] Tested hallucinated identifier injection, silent negation deletion, quantifier polarity swap, relation weakening, ensemble disagreement, and faulted/offline adapter timeout; confirmed 100% deterministic canonical fallback.'
+- role: Verifier
+  reviewer: gcl-codex:pass:wp7-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp6_wp7_corpus_ensemble.py
+  notes: Verified schema conformance of all ensemble-emitted RenderingArtifacts and offline no-network fallback.
+unresolved_obligations: []
+status: approved

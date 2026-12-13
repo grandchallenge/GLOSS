@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.036",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_036_forall_congr_imp (α : Type) (P1 P2 Q1 Q2 : α → Prop) (hp : ∀ x : α, P2 x → P1 x) (hq : ∀ x : α, Q1 x → Q2 x) (h : ∀ x : α, P1 x → Q1 x) : ∀ x : α, P2 x → Q2 x := fun x p2 => hq x (h x (hp x p2))",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_036_forall_congr_imp"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 156
+  }
+}

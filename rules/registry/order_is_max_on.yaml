@@ -1,0 +1,42 @@
+rule_id: order.is_max_on
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: IsMaxOn
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - f
+  - s
+  - a
+  preconditions: []
+renderings:
+  canonical: '{f} attains a maximum on {s} at {a}'
+  spoken: '{f} is maximized over {s} at {a}'
+  mathematical: '{a} maximizes {f} on {s}'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - max_on_pos
+  negative:
+  - min_on_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head IsMaxOn
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

@@ -1,0 +1,33 @@
+artifact_id: GLOSS-WP10
+artifact_type: work_package
+work_package: WP10
+reviews:
+- role: Mechanist
+  reviewer: gcl-codex:pass:wp10-mechanist-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - scaffold/Gloss/Commands.lean
+  - gloss/config.py
+  - gloss/api.py
+  - gloss/cli.py
+  notes: Verified live Lean v4.32.0 #gloss, #gloss!, and #gloss_trace commands, CLI > .gloss.toml > user > defaults precedence, content-addressed cache, privacy-safe structured telemetry, all 7 versioned JSON API operations, and exit codes 0, 2-8.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp10-accessibility-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - ui/inspector.html
+  - ui/vscode-gloss/package.json
+  - ui/vscode-gloss/extension.js
+  notes: Verified ARIA landmarks and polite live announcements, keyboard ArrowUp/ArrowDown/Enter bidirectional clause-to-source navigation, non-color textual loss badges ([COMPRESSED], [ELIDED], [UNRENDERED - PARTIAL]), and Copy Text/JSON/SSML controls.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp10-verifier-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - tests/test_gloss_wp10_interfaces_and_accessibility.py
+  - examples/lean/CommandsSmoke.lean
+  notes: Verified offline --no-network execution, major schema version rejection (exit code 7), and end-to-end Lean command smoke execution.
+unresolved_obligations: []
+status: approved

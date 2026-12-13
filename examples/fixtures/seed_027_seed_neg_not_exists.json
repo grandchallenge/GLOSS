@@ -1,0 +1,37 @@
+{
+  "fixture_id": "seed.neg.not_exists",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_neg_not_exists (α : Type) (P : α → Prop) : (¬ ∃ x : α, P x) ↔ (∀ x : α, ¬ P x) := ⟨fun h x hx => h ⟨x, hx⟩, fun h ⟨x, hx⟩ => h x hx⟩",
+    "declaration": "Gloss.SeedFixtures.seed_neg_not_exists"
+  },
+  "expectations": {
+    "critical_features": [
+      "negation",
+      "existential_quantifier",
+      "universal_quantifier",
+      "iff"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "drop_negation"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "negation",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 27
+  }
+}

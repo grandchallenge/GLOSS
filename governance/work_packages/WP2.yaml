@@ -1,0 +1,27 @@
+id: WP2
+title: SemanticIR v1 and idempotent normalizer
+owner: Cartographer
+dependencies:
+- WP1
+deliverables:
+- scaffold/Gloss/IR.lean, scaffold/Gloss/Json.lean, scaffold/Gloss/Normalize.lean
+- gloss/ir.py and gloss/normalize.py schema-validated IR engine and migration harness
+- 500+ schema-validated L0-L3 fixtures covering product classes, binder DAGs, and 4 normalization profiles
+acceptance_criteria:
+- All emitted SemanticIR artifacts validate against schemas/semantic_ir.schema.json.
+- Node IDs are deterministic, formatting-invariant, and alpha-renaming invariant.
+- Normalization across all 4 profiles terminates, records rewrite events, and is strictly idempotent.
+required_reviews:
+- Cartographer
+- Formalist
+- Verifier
+evidence:
+- scaffold/Gloss/IR.lean
+- scaffold/Gloss/Normalize.lean
+- scaffold/Gloss/WP2Fixtures.lean
+- gloss/ir.py
+- gloss/normalize.py
+- examples/manifests/wp2_505_fixture_declarations.txt
+- tests/test_gloss_wp2_ir_and_normalize.py
+unresolved_obligations: []
+status: complete

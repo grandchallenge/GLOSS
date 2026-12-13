@@ -1,0 +1,102 @@
+name: Validate and publish GLOSS demo
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-gloss
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - name: Verify static site bundle integrity and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f site/.nojekyll
+          test -f site/index.html
+          test -f site/demo_bundle.json
+          python3 -c "import json; b = json.load(open('site/demo_bundle.json', encoding='utf-8')); assert b['gloss_version'] == '1.0.0' and len(b['theorems']) >= 6"
+          grep '  site/' MANIFEST.sha256 | sha256sum -c -
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+      actions: read
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Record published artifact SHA-256 identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          sha256sum site/.nojekyll site/index.html site/demo_bundle.json site/audio/*.mp3
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
+      - name: Upload Pages artifact via Grand Challenge pinned action
+        id: upload
+        uses: grandchallenge/upload-pages-artifact@4934497e00858680775a65f544192e61e1b1b3cb
+        with:
+          path: site
+          name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+      - name: Wait for exact uploaded artifact visibility
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_ID: ${{ steps.upload.outputs.artifact_id }}
+          ARTIFACT_NAME: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED_ID" =~ ^[0-9]+$ ]]
+          for attempt in $(seq 1 12); do
+            if data=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=$ARTIFACT_NAME"); then
+              if jq -e --arg name "$ARTIFACT_NAME" --argjson id "$EXPECTED_ID" '
+                .total_count == 1 and
+                (.artifacts | length) == 1 and
+                .artifacts[0].id == $id and
+                .artifacts[0].name == $name and
+                .artifacts[0].expired == false
+              ' <<< "$data" >/dev/null; then
+                echo "Exact Pages artifact visible: $EXPECTED_ID"
+                sleep 5
+                exit 0
+              fi
+            fi
+            sleep 5
+          done
+          echo "::error::Exact upload not visible after bounded wait"
+          exit 1
+      - name: Deploy to GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346
+        with:
+          artifact_name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}

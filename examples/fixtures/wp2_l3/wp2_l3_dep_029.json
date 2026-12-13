@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l3.dep.029",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l3_dep_029_sigma_eta (α : Type) (β : α → Type) (p : (x : α) × β x) : (⟨p.1, p.2⟩ : (x : α) × β x) = p := rfl",
+    "declaration": "Gloss.WP2Fixtures.wp2_l3_dep_029_sigma_eta"
+  },
+  "expectations": {
+    "critical_features": [
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L3",
+    "wp2",
+    "dependent",
+    "coercion",
+    "subtype"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 389
+  }
+}

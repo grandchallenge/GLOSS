@@ -1,0 +1,36 @@
+{
+  "fixture_id": "seed.app.comp_injective",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_app_comp_injective {α β γ : Type} (g : β → γ) (f : α → β) (hg : Function.Injective g) (hf : Function.Injective f) : Function.Injective (g ∘ f) := hg.comp hf",
+    "declaration": "Gloss.SeedFixtures.seed_app_comp_injective"
+  },
+  "expectations": {
+    "critical_features": [
+      "application",
+      "hypothesis",
+      "composition"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_composition",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L2",
+    "seed",
+    "application",
+    "construct",
+    "composition"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 52
+  }
+}

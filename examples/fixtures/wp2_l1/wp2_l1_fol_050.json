@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l1.fol.050",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "theorem wp2_l1_fol_050_conj_exists_split (α : Type) (P Q : α → Prop) (h : ∃ x : α, P x ∧ Q x) : (∃ x : α, P x) ∧ (∃ x : α, Q x) := let ⟨x, hp, hq⟩ := h; ⟨⟨x, hp⟩, ⟨x, hq⟩⟩",
+    "declaration": "Gloss.WP2Fixtures.wp2_l1_fol_050_conj_exists_split"
+  },
+  "expectations": {
+    "critical_features": [
+      "universal_quantifier",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "swap_forall_exists",
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L1",
+    "wp2",
+    "logic",
+    "quantifier"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 170
+  }
+}

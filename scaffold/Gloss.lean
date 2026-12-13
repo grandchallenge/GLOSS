@@ -1,5 +1,9 @@
 import Gloss.Compat
+import Gloss.Json
 import Gloss.IR
 import Gloss.Extract
 import Gloss.Normalize
-import Gloss.Render.Canonical
+import Gloss.Rules
+import Gloss.Render
+import Gloss.Trace
+import Gloss.Commands

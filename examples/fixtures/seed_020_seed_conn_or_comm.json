@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.conn.or_comm",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_conn_or_comm (P Q : Prop) : P ∨ Q → Q ∨ P := fun h => h.elim Or.inr Or.inl",
+    "declaration": "Gloss.SeedFixtures.seed_conn_or_comm"
+  },
+  "expectations": {
+    "critical_features": [
+      "disjunction",
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_and_or"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "disjunction"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 20
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.binders.multi_grouped",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_binders_multi_grouped (α : Type) (x y : α) (h : x = y) : y = x := h.symm",
+    "declaration": "Gloss.SeedFixtures.seed_binders_multi_grouped"
+  },
+  "expectations": {
+    "critical_features": [
+      "term_binder",
+      "hypothesis",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "binders",
+    "symmetry"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 6
+  }
+}

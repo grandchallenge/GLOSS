@@ -1,0 +1,37 @@
+artifact_id: GLOSS-WP8
+artifact_type: work_package
+work_package: WP8
+reviews:
+- role: Formalist
+  reviewer: gcl-codex:pass:wp8-formalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/backtranslate.py
+  - gloss/ir.py
+  notes: Verified P -> IR(P) -> Canonical English E -> Lean Q -> IR(Q) round-trip across 6 representative theorem structures at Levels 3-5 using live Lean v4.32.0 elaboration and non-vacuous constructive kernel equivalence checks.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp8-adversary-readonly-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/mutations.py
+  - tests/test_gloss_wp8_wp9_backtranslation_eval.py
+  notes: '[mode=non_authoring_read_only] Verified across all 12 mutation classes that compile-only filtering (Level 2) falsely accepts multiple well-typed semantic mutations while structural + non-vacuous kernel verification (Levels 3-5) rejects 100% (0 false accepts), and eliminated vacuous simp True<->True collapsing.'
+- role: Experimentalist
+  reviewer: gcl-codex:pass:wp8-experimentalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/mutations.py
+  - docs/BENCHMARK_REPORT.md
+  notes: Verified 1,279 contrastive semantic mutations across all 12 classes with distinct AST transformations, mutated node IDs, intended semantic effects, and 100.0% per-class rejection.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp8-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp8_wp9_backtranslation_eval.py
+  notes: Verified that Level 2 compilation is explicitly labeled NOT_equivalent and never reported as semantic equivalence.
+unresolved_obligations: []
+status: approved

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "wp2.l0.def.012",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "def wp2_l0_def_012_fn_pair_map (α β γ δ : Type) (f : α → γ) (g : β → δ) : α × β → γ × δ := fun p => (f p.1, g p.2)",
+    "declaration": "Gloss.WP2Fixtures.wp2_l0_def_012_fn_pair_map"
+  },
+  "expectations": {
+    "critical_features": [
+      "lambda",
+      "tuple",
+      "projection"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "change_domain"
+    ]
+  },
+  "tags": [
+    "L0",
+    "wp2",
+    "definitions",
+    "core"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 102
+  }
+}

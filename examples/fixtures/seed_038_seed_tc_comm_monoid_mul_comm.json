@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.tc.comm_monoid_mul_comm",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_tc_comm_monoid (α : Type) [CommMonoid α] (a b : α) : a * b = b * a := mul_comm a b",
+    "declaration": "Gloss.SeedFixtures.seed_tc_comm_monoid"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "typeclass",
+    "algebra"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 38
+  }
+}

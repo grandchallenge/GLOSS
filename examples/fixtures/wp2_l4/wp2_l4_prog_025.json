@@ -1,0 +1,33 @@
+{
+  "fixture_id": "wp2.l4.prog.025",
+  "lean": {
+    "module": "Gloss.WP2Fixtures",
+    "source": "def wp2_l4_prog_025_nat_double_rec : Nat → Nat | 0 => 0 | n + 1 => wp2_l4_prog_025_nat_double_rec n + 2",
+    "declaration": "Gloss.WP2Fixtures.wp2_l4_prog_025_nat_double_rec"
+  },
+  "expectations": {
+    "critical_features": [
+      "match"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional",
+      "loss_accounted"
+    ],
+    "forbidden_mutations": [
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L4",
+    "wp2",
+    "programs",
+    "match"
+  ],
+  "provenance": {
+    "author": "GCL-WP2",
+    "date": "2026-12-07",
+    "wp2_index": 435
+  }
+}

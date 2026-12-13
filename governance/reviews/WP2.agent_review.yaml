@@ -1,0 +1,33 @@
+artifact_id: GLOSS-WP2
+artifact_type: work_package
+work_package: WP2
+reviews:
+- role: Cartographer
+  reviewer: gcl-codex:pass:wp2-cartographer-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scaffold/Gloss/IR.lean
+  - gloss/ir.py
+  - schemas/semantic_ir.schema.json
+  notes: Verified SemanticIR v1 contract freeze, major-version migration gate (exit code 7 on incompatible major version), and Lean-Python byte parity across normalization profiles.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp2-formalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scaffold/Gloss/Normalize.lean
+  - gloss/normalize.py
+  - tests/test_gloss_wp2_ir_and_normalize.py
+  notes: Verified soundness, termination, and strict idempotence of all 4 normalization profiles across 505 kernel-checked declarations (2,020 runs), plus alpha-isomorphism and dependency-preserving binder reorder checks.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp2-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scaffold/Gloss/WP2Fixtures.lean
+  - examples/fixtures/
+  - tests/test_gloss_wp2_ir_and_normalize.py
+  notes: Verified 506 schema-validated fixtures (505 compiled Lean v4.32.0 declarations + 1 baseline fixture), zero unresolved metavariables, and cycle-free node/binder graphs.
+unresolved_obligations: []
+status: approved

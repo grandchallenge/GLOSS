@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "confidence": null,
+      "id": "c1",
+      "kind": "formal",
+      "node_ids": [
+        "n_b57c37eb8aa360a4",
+        "n_04529d18a9dcd539",
+        "n_9fc84f0d17f0b5e3",
+        "n_60967c62aff87468",
+        "n_dd9ffad2e6b993e1"
+      ],
+      "text": "Let alpha be a type equipped with a group structure."
+    },
+    {
+      "confidence": null,
+      "id": "c2",
+      "kind": "formal",
+      "node_ids": [
+        "n_c067186ab24229cb",
+        "n_80322243352d4bff",
+        "n_399755668f29c194",
+        "n_f57dd9b342c186f7"
+      ],
+      "text": "Let x and y be elements of alpha."
+    },
+    {
+      "confidence": null,
+      "id": "c3",
+      "kind": "formal",
+      "node_ids": [
+        "n_ee3fa02dc7c44f26",
+        "n_0cd9b8c439cca7a5",
+        "n_749dbfe9287f4170",
+        "n_d00b4833ff3fd097",
+        "n_deafc2312f0fe88a",
+        "n_cf2739627f57c873"
+      ],
+      "text": "Assume that x times y equals 1."
+    },
+    {
+      "confidence": null,
+      "id": "c4",
+      "kind": "formal",
+      "node_ids": [
+        "n_b736df4d8bbdcb65",
+        "n_4a33cb8686eaf06f",
+        "n_0a2d463126ebf766",
+        "n_0f7106ff9b3398b7"
+      ],
+      "text": "Then x equals the inverse of y."
+    }
+  ],
+  "disagreements": [],
+  "faithfulness_status": "exact_structural",
+  "ir_hash": "sha256:757908474fddcc0fc48666992076ea8c215271917b6c43ab6fa9f3b3798c014a",
+  "loss": {
+    "compressed": [],
+    "covered": [
+      "n_04529d18a9dcd539",
+      "n_dd9ffad2e6b993e1",
+      "n_60967c62aff87468",
+      "n_80322243352d4bff",
+      "n_f57dd9b342c186f7",
+      "n_d00b4833ff3fd097",
+      "n_deafc2312f0fe88a",
+      "n_749dbfe9287f4170",
+      "n_cf2739627f57c873",
+      "n_0cd9b8c439cca7a5",
+      "n_4a33cb8686eaf06f",
+      "n_0f7106ff9b3398b7",
+      "n_0a2d463126ebf766",
+      "n_b736df4d8bbdcb65",
+      "n_ee3fa02dc7c44f26",
+      "n_399755668f29c194",
+      "n_c067186ab24229cb",
+      "n_9fc84f0d17f0b5e3",
+      "n_b57c37eb8aa360a4"
+    ],
+    "effective_coverage": 1.0,
+    "elided": [
+      {
+        "node_id": "n_591c4cb340418a94",
+        "reason": "Uniquely recoverable implicit type parameter inferred by Lean unification.",
+        "reason_code": "inferred_implicit_type",
+        "rule_id": null
+      },
+      {
+        "node_id": "n_c90ed4259aa369c2",
+        "reason": "Uniquely recoverable implicit type parameter inferred by Lean unification.",
+        "reason_code": "inferred_implicit_type",
+        "rule_id": null
+      }
+    ],
+    "exact_coverage": 1.0,
+    "unrendered": []
+  },
+  "mode": "canonical",
+  "provenance": {
+    "declaration": "Gloss.SeedFixtures.seed_tc_group_eq_inv",
+    "lean_version": "v4.32.0",
+    "module": "Gloss.SeedFixtures",
+    "normalization_profile": "surface_preserving",
+    "unaccounted_loss": 0.0
+  },
+  "renderer": {
+    "id": "deterministic-canonical",
+    "model": null,
+    "rule_registry_hash": "sha256:builtin-wp3",
+    "version": "1.0.0"
+  },
+  "schema_version": "1.0.0",
+  "speech": null,
+  "text": "Let alpha be a type equipped with a group structure. Let x and y be elements of alpha. Assume that x times y equals 1. Then x equals the inverse of y.",
+  "warnings": []
+}

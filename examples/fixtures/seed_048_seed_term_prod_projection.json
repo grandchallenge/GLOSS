@@ -1,0 +1,34 @@
+{
+  "fixture_id": "seed.term.prod_projection",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_term_prod_fst (α β : Type) (p : α × β) : (p.1, p.2) = p := rfl",
+    "declaration": "Gloss.SeedFixtures.seed_term_prod_fst"
+  },
+  "expectations": {
+    "critical_features": [
+      "projection",
+      "tuple",
+      "equality"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_composition"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "projection",
+    "tuple"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 48
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "ADR-0003",
+  "title": "Controlled English as deterministic reference renderer",
+  "status": "accepted",
+  "date": "2026-12-07",
+  "context": "Natural mathematical prose routinely compresses binder types, quantifier scopes, and ambient assumptions, creating ambiguity when used as a ground-truth reference or backtranslation pivot.",
+  "decision": "Canonical Controlled English is the total, offline, deterministic reference renderer and primary backtranslation pivot, realizing declarations in five ordered discourse zones with explicit quantifier and connective scope.",
+  "consequences": [
+    "Canonical mode requires zero network services or model weights.",
+    "Canonical output achieves >=99.5% weighted material coverage on L0-L1 with zero unreported critical omissions.",
+    "Parallel speech mode disambiguates auditory scope, symbols, and short-name collisions."
+  ],
+  "supersedes": null
+}

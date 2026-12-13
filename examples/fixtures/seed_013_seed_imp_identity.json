@@ -1,0 +1,32 @@
+{
+  "fixture_id": "seed.imp.identity",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_imp_identity (P : Prop) : P → P := fun h => h",
+    "declaration": "Gloss.SeedFixtures.seed_imp_identity"
+  },
+  "expectations": {
+    "critical_features": [
+      "implication"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "logic",
+    "implication"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 13
+  }
+}

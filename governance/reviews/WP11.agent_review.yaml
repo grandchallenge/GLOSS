@@ -1,0 +1,39 @@
+artifact_id: GLOSS-WP11
+artifact_type: work_package
+work_package: WP11
+reviews:
+- role: Security Reviewer
+  reviewer: gcl-codex:pass:wp11-security-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - gloss/sandbox.py
+  - gloss/sbom.py
+  - docs/SBOM.cdx.json
+  notes: Verified isolated read-only --no-network sandboxed extraction, stripped credential/proxy env vars, artifact size/node/depth/cycle/span/trace-step/ReDoS regex/path-traversal guards, untrusted docstring prompt-injection neutralization, and CycloneDX 1.5 SBOM.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp11-accessibility-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - docs/COMPATIBILITY_REPORT.md
+  - ui/inspector.html
+  notes: Verified spoken-mode latency parity (p95 < 10 ms across 505 declarations) and accessible offline speech output availability.
+- role: Mechanist
+  reviewer: gcl-codex:pass:wp11-mechanist-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - gloss/sbom.py
+  - docs/COMPATIBILITY_REPORT.md
+  notes: Verified p50 deterministic rendering latency of 2.7724 ms and p95 latency of 5.2457 ms (< 100 ms budget), corrupt-cache eviction recovery, and non-mutating forward-compatibility rehearsal on leanprover/lean4:v4.33.0 while preserving stable v4.32.0 pin.
+- role: Verifier
+  reviewer: gcl-codex:pass:wp11-verifier-001
+  decision: approved
+  date: '2026-12-08'
+  evidence:
+  - tests/test_gloss_wp11_security_and_hardening.py
+  - docs/SBOM.cdx.json
+  notes: Verified all failure-injection tests return bounded structured diagnostics and SBOM/compatibility reports are reproducible.
+unresolved_obligations: []
+status: approved

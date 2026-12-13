@@ -1,0 +1,31 @@
+id: WP10
+title: Lean commands, CLI, JSON API, and accessible editor integration
+owner: Mechanist
+dependencies:
+- WP3
+- WP4
+- WP5
+deliverables:
+- 'scaffold/Gloss/Commands.lean (#gloss, #gloss!, #gloss_trace) and scaffold/Main.lean CLI (extract, render, batch)'
+- gloss/cli.py and gloss/api.py (7 versioned JSON operations with exit codes 0, 2-8 and .gloss.toml precedence)
+- ui/inspector.html and ui/vscode-gloss/ accessible clause-to-source inspector with keyboard and ARIA support
+acceptance_criteria:
+- CLI enforces exact exit codes (0, 2, 3, 4, 5, 6, 7, 8) and works completely offline with --no-network.
+- All 7 JSON API operations reject unknown major schema versions cleanly.
+- Accessible UI passes keyboard-only navigation, non-color status disclosure, and screen-reader speech metadata checks.
+required_reviews:
+- Mechanist
+- Accessibility Reviewer
+- Verifier
+evidence:
+- scaffold/Gloss/Commands.lean
+- examples/lean/CommandsSmoke.lean
+- gloss/config.py
+- gloss/api.py
+- gloss/cli.py
+- ui/inspector.html
+- ui/vscode-gloss/package.json
+- ui/vscode-gloss/extension.js
+- tests/test_gloss_wp10_interfaces_and_accessibility.py
+unresolved_obligations: []
+status: complete

@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.imp.curried_vs_nested",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_imp_nested_left (P Q R : Prop) (h : (P → Q) → R) (hq : Q) : R := h (fun _ => hq)",
+    "declaration": "Gloss.SeedFixtures.seed_imp_nested_left"
+  },
+  "expectations": {
+    "critical_features": [
+      "implication",
+      "nested_implication_left"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_implication",
+      "drop_hypothesis"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "logic",
+    "implication",
+    "scope"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 16
+  }
+}

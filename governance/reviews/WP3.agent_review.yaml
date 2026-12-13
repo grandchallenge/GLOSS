@@ -1,0 +1,47 @@
+artifact_id: GLOSS-WP3
+artifact_type: work_package
+work_package: WP3
+reviews:
+- role: Grammarian
+  reviewer: gcl-codex:pass:wp3-grammarian-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/render.py
+  - scaffold/Gloss/Render/Canonical.lean
+  - examples/outputs/seed_tc_group_eq_inv.rendering.json
+  notes: Verified 5-zone discourse planning, mixed connective verbal grouping (both/and vs either/or), left-nested implication parenthesization, and quantifier-alternation comma scoping.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp3-formalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/loss.py
+  - tests/test_gloss_wp3_canonical_renderer.py
+  notes: Verified strict node-level LossReport partitioning, 100.0% weighted material coverage across 300+ L0-L1 non-opaque declarations, non-inflation by pedagogical glosses, and fail-closed partial status on opaque expressions.
+- role: Accessibility Reviewer
+  reviewer: gcl-codex:pass:wp3-accessibility-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/speech.py
+  - scaffold/Gloss/Render/Spoken.lean
+  - examples/outputs/seed_tc_group_eq_inv.spoken.rendering.json
+  notes: Verified offline speech synthesis across all 4 verbosity tiers (compact, standard, expanded, debug), case-collision disambiguation (capital P vs lowercase p), operation disambiguation, and W3C SSML emission.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp3-adversary-readonly-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp3_canonical_renderer.py
+  notes: '[mode=non_authoring_read_only] Inspected quantifier alternation, left-nested implication, mixed and/or scope, inferred subtype equality binders, and exit-code-5 --disallow-partial rejection on opaque terms; zero silent omissions.'
+- role: Verifier
+  reviewer: gcl-codex:pass:wp3-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - scripts/validate_package.py
+  - tests/test_gloss_wp3_canonical_renderer.py
+  notes: Verified 1,010 schema-valid RenderingArtifacts across 505 compiled Lean declarations plus offline Lean CLI parity.
+unresolved_obligations: []
+status: approved

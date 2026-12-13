@@ -1,0 +1,33 @@
+{
+  "fixture_id": "seed.rel.nat_zero_le",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_rel_nat_zero_le (n : Nat) : 0 ≤ n := Nat.zero_le n",
+    "declaration": "Gloss.SeedFixtures.seed_rel_nat_zero_le"
+  },
+  "expectations": {
+    "critical_features": [
+      "relation",
+      "literal"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "reverse_relation"
+    ]
+  },
+  "tags": [
+    "L0",
+    "seed",
+    "relations",
+    "arithmetic"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 32
+  }
+}

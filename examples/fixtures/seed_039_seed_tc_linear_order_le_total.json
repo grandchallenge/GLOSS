@@ -1,0 +1,35 @@
+{
+  "fixture_id": "seed.tc.linear_order_le_total",
+  "lean": {
+    "module": "Gloss.SeedFixtures",
+    "source": "theorem seed_tc_linear_order (α : Type) [LinearOrder α] (a b : α) : a ≤ b ∨ b ≤ a := le_total a b",
+    "declaration": "Gloss.SeedFixtures.seed_tc_linear_order"
+  },
+  "expectations": {
+    "critical_features": [
+      "instance_binder",
+      "disjunction",
+      "relation"
+    ],
+    "canonical_text": null,
+    "allowed_status": [
+      "exact_structural",
+      "equivalent_conventional"
+    ],
+    "forbidden_mutations": [
+      "swap_and_or",
+      "strengthen_relation_lt"
+    ]
+  },
+  "tags": [
+    "L1",
+    "seed",
+    "typeclass",
+    "order"
+  ],
+  "provenance": {
+    "author": "GCL-WP0",
+    "date": "2026-12-07",
+    "seed_index": 39
+  }
+}

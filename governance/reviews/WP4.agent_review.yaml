@@ -1,0 +1,43 @@
+artifact_id: GLOSS-WP4
+artifact_type: work_package
+work_package: WP4
+reviews:
+- role: Grammarian
+  reviewer: gcl-codex:pass:wp4-grammarian-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - rules/registry/
+  - gloss/rules.py
+  notes: Verified 105 governed construct/lexical/compression/pronunciation rules with canonical, spoken, and mathematical templates and measurable token concision gain on L2 constructs.
+- role: Formalist
+  reviewer: gcl-codex:pass:wp4-formalist-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/rules.py
+  - scaffold/Gloss/Rules.lean
+  notes: Verified exact fully-qualified Lean head matching (zero suffix matching), slot partitioning across covered/compressed/elided, and 100% critical-node effective coverage preservation.
+- role: Adversary
+  reviewer: gcl-codex:pass:wp4-adversary-readonly-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp4_rules.py
+  notes: '[mode=non_authoring_read_only] Tested duplicate-specificity rule collision rejection, missing deprecation tombstone rejection, and unauthorized model self-promotion blocking.'
+- role: Verifier
+  reviewer: gcl-codex:pass:wp4-verifier-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - tests/test_gloss_wp4_rules.py
+  notes: Verified 106 total YAML rules (105 registry + 1 baseline example) against schemas/rule.schema.json and structural anti-unification candidate mining.
+- role: Steward
+  reviewer: gcl-codex:pass:wp4-steward-001
+  decision: approved
+  date: '2026-12-07'
+  evidence:
+  - gloss/rules.py
+  notes: Confirmed ADR-0005 rule-promotion governance gate requiring Steward sign-off and 4 Council reviewer roles.
+unresolved_obligations: []
+status: approved

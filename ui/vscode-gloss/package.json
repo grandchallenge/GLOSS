@@ -1,0 +1,30 @@
+{
+  "activationEvents": [
+    "onLanguage:lean4"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "gloss.openInspector",
+        "title": "GLOSS: Open Grounded Semantic & Accessibility Inspector"
+      },
+      {
+        "command": "gloss.renderCanonicalOffline",
+        "title": "GLOSS: Render Declaration in Offline Canonical English"
+      },
+      {
+        "command": "gloss.traceProofSteps",
+        "title": "GLOSS: Synchronize Proof Narration with Lean Infoview"
+      }
+    ]
+  },
+  "description": "Accessible Lean 4 semantic rendering, bidirectional clause-to-source navigation, loss disclosure, and proof narration for GLOSS.",
+  "displayName": "GLOSS Lean 4 Grounded Output",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "license": "Apache-2.0",
+  "main": "./extension.js",
+  "name": "vscode-gloss",
+  "version": "1.0.0"
+}

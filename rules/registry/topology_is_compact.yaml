@@ -1,0 +1,40 @@
+rule_id: topology.is_compact
+version: 1.0.0
+status: approved
+class: construct
+match:
+  head: IsCompact
+  node_kind: application
+  type_constraints: []
+  slots: &id001
+  - s
+  preconditions: []
+renderings:
+  canonical: '{s} is a compact set'
+  spoken: '{s} is compact'
+  mathematical: '{s} is compact'
+loss_policy:
+  classification: exact
+  covered_slots: *id001
+  compressed_slots: []
+  elided_slots: []
+fixtures:
+  positive:
+  - compact_pos
+  negative:
+  - connected_neg
+provenance:
+  proposer: gcl-wp4-curated
+  evidence:
+  - Mathlib v4.32.0 qualified head IsCompact
+  corpus_build: wp2-505-v1
+compatibility:
+  lean_min: v4.32.0
+  lean_max: v4.33.x
+review:
+- Formalist
+- Grammarian
+- Adversary
+- Verifier
+- Steward
+replacement_rule_id: null

@@ -1,0 +1,24 @@
+id: WP6
+title: Corpus layers, provenance, annotation tooling, and leakage-free splits
+owner: Archivist
+dependencies:
+- WP2
+- WP3
+deliverables:
+- gloss/corpus.py 7-layer immutable JSONL/Parquet corpus builder, license/provenance auditor, and grouped splitter
+- docs/ANNOTATION_GUIDE.md, inter-annotator agreement calculator, and dataset card
+acceptance_criteria:
+- Every CorpusRecord validates against schemas/corpus_record.schema.json with license and source commit.
+- Grouped split auditor confirms zero namespace, proposition-family, or duplicate leakage across splits.
+- Human-annotations and synthetic-renderings layers remain strictly segregated.
+required_reviews:
+- Archivist
+- Experimentalist
+- Security Reviewer
+evidence:
+- gloss/corpus.py
+- docs/ANNOTATION_GUIDE.md
+- docs/DATASET_CARD.md
+- tests/test_gloss_wp6_wp7_corpus_ensemble.py
+unresolved_obligations: []
+status: complete
