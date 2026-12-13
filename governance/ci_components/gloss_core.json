@@ -20,6 +20,7 @@
       "governance/rule_proposal.template.yaml",
       "governance/work_package.template.yaml",
       "scripts/bootstrap_wp0.py",
+      "scripts/build_pages_site.py",
       "scripts/generate_manifest.py",
       "scripts/generate_wp2_fixtures.py",
       "scripts/generate_wp4_rules.py",
@@ -37,6 +38,7 @@
       "rules/",
       "scaffold/",
       "schemas/",
+      "site/",
       "ui/"
     ],
     "test_prefixes": [
