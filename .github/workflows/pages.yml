@@ -64,7 +64,7 @@ jobs:
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
       - name: Upload Pages artifact via Grand Challenge pinned action
         id: upload
-        uses: grandchallenge/upload-pages-artifact@4934497e00858680775a65f544192e61e1b1b3cb
+        uses: grandchallenge/upload-pages-artifact@a0090f836daefa6db1d85472a854ce8531c661dc
         with:
           path: site
           name: github-pages-${{ github.run_id }}-${{ github.run_attempt }}
